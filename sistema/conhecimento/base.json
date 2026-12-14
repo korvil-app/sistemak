@@ -1,0 +1,14 @@
+{
+ "ia": "SISTEMA K",
+ "foco": "documentos, agenda e serviços",
+ "sabe": [
+  "documentos",
+  "agenda",
+  "serviços Google"
+ ],
+ "aprende_de": [
+  "conversas com o dono",
+  "resultados das execuções",
+  "outras IAs via interligacao/ias.json"
+ ]
+}

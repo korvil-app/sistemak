@@ -1,0 +1,10 @@
+{
+ "ia": "SISTEMA K",
+ "automacoes": [
+  {
+   "nome": "lembrar prazos e arquivar documentos",
+   "quando": "sempre, em segundo plano",
+   "salva": "memoria/memoria.json"
+  }
+ ]
+}
