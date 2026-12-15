@@ -1,0 +1,59 @@
+{
+  "ia": "SISTEMA K",
+  "repo": "sistemak",
+  "nicho": "Serviços Gerais & Profissionais",
+  "comandos": [
+    {
+      "nome": "Documentos profissionais",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Formulários e requerimentos",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Serviços gerais e profissionais",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Tecnologias e sistemas",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Atendimento organizado",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Modelos de texto prontos",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Checklist de serviço",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Orçamento de serviço",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Entrega e acompanhamento",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Chamar a IA dona do assunto",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    }
+  ],
+  "combinacoes": {
+    "pesquisa": "kbd",
+    "extracao": "klone",
+    "voz": "konversa",
+    "imagem_camera": "kor",
+    "edicao": "keditor",
+    "texto": "kai",
+    "construcao": "forja",
+    "automacao": "sok",
+    "memoria": "alfa",
+    "entrega": "omega"
+  }
+}
