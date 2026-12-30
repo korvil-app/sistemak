@@ -1,0 +1,12 @@
+{
+  "funcao": "listar-agenda",
+  "categoria": "agenda",
+  "dona": "SISTEMA K",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

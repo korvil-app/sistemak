@@ -1,0 +1,65 @@
+{
+  "ia": "SISTEMA K",
+  "repo": "korvil-app/sistemak",
+  "funcao": "documentos, agenda e servicos",
+  "versao": "2026-12-30.1",
+  "ativacao": "automatica ao abrir",
+  "pecas": [
+    {
+      "nome": "Tiptap",
+      "url": "https://github.com/ueberdosis/tiptap",
+      "licenca": "MIT core",
+      "uso": "documentos"
+    },
+    {
+      "nome": "FullCalendar",
+      "url": "https://github.com/fullcalendar/fullcalendar",
+      "licenca": "MIT padrao",
+      "uso": "agenda"
+    },
+    {
+      "nome": "Dexie",
+      "url": "https://github.com/dexie/Dexie.js",
+      "licenca": "Apache-2.0",
+      "uso": "offline"
+    }
+  ],
+  "categorias": {
+    "documentos": [
+      "criar-documento",
+      "editar-documento",
+      "buscar-documento",
+      "exportar-documento",
+      "versionar-documento"
+    ],
+    "agenda": [
+      "criar-evento",
+      "listar-agenda",
+      "lembrete",
+      "reagendar",
+      "concluir-evento"
+    ],
+    "arquivos": [
+      "guardar-arquivo",
+      "buscar-arquivo",
+      "organizar-pastas",
+      "compartilhar",
+      "backup-arquivos"
+    ],
+    "servicos": [
+      "contatos",
+      "tarefas",
+      "formularios",
+      "planilhas-base",
+      "apresentacoes-base"
+    ]
+  },
+  "regras": [
+    "um dono por funcao",
+    "sem apagar antigo",
+    "sem segredos",
+    "licenca respeitada",
+    "compactacao sem perda com hash",
+    "buscador confere licenca antes"
+  ]
+}

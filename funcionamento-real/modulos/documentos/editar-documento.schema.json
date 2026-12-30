@@ -1,0 +1,12 @@
+{
+  "funcao": "editar-documento",
+  "categoria": "documentos",
+  "dona": "SISTEMA K",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

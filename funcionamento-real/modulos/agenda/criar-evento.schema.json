@@ -1,0 +1,12 @@
+{
+  "funcao": "criar-evento",
+  "categoria": "agenda",
+  "dona": "SISTEMA K",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

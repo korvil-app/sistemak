@@ -1,0 +1,12 @@
+{
+  "funcao": "backup-arquivos",
+  "categoria": "arquivos",
+  "dona": "SISTEMA K",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}
