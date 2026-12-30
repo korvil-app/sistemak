@@ -1,0 +1,1525 @@
+{
+  "versao": "2026-12-30.1",
+  "geradoEm": "2026-12-30T18:17:04.260828+00:00",
+  "sequencia": [
+    "alfa guarda e lembra",
+    "kai entende, decide e comanda",
+    "kbd monta logica e codigo",
+    "kor ve camera, tela e imagem",
+    "konversa fala, ouve e traduz",
+    "forja constroi e instala",
+    "omega executa e conclui",
+    "ktp treina todas",
+    "alfa aprende e atualiza os pesos"
+  ],
+  "mentalidade": [
+    "um dono por funcao, sem duplicar funcao, todas funcionando ao mesmo tempo combinadas",
+    "nunca apagar nem substituir versoes antigas; versao nova entra como arquivo novo",
+    "baixar arquivo completo e copiar codigo completo sempre visiveis, nunca travado",
+    "auto-save de tudo, sem botao de salvar",
+    "chaves e tokens so no cofre do aparelho, nunca em codigo, repo, download ou copia",
+    "nao mudar nada que KORVIL nao mandou mudar",
+    "so chamar de real o que foi testado; teste no aparelho dele e a prova",
+    "aprender com cada uso, ideia nova e correcao, atualizando indice, treino e pesos",
+    "nomes falados sem ponto nem traco: Kai, KBD, KOR, Sok, Kod"
+  ],
+  "repos": {
+    "alfa": {
+      "ia": "ALFA",
+      "funcao": "cerebro, memoria, fonte, backup e laboratorio",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "laboratorio/renderizador.html",
+        "prompt-master/",
+        "cerebro/",
+        "funcionamento-real/"
+      ]
+    },
+    "kai": {
+      "ia": "K-A.I",
+      "funcao": "pensamento, ideias e prompts, zero voz",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "prompt-master/index.html",
+        "funcionamento-real/"
+      ]
+    },
+    "kbd": {
+      "ia": "K-B.D",
+      "funcao": "logica, dados e codigo em todas as linguagens, incluindo K-O.D",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "versoes/interna/logica/",
+        "funcionamento-real/"
+      ]
+    },
+    "kor": {
+      "ia": "K-O.R",
+      "funcao": "cameras, imagens, visual e construcao",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "konversa": {
+      "ia": "K-ONVERSA",
+      "funcao": "toda voz, conversa, mensagens e pronuncia",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "index.html (dicionario de pronuncia)",
+        "funcionamento-real/"
+      ]
+    },
+    "keditor": {
+      "ia": "K-EDITOR",
+      "funcao": "imagem e video",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "sok": {
+      "ia": "S.O.K",
+      "funcao": "sistema operacional, controla tudo",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "forja": {
+      "ia": "FORJA",
+      "funcao": "gera, cria, constroi e instala",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "k-onvertor/",
+        "funcionamento-real/"
+      ]
+    },
+    "omega": {
+      "ia": "OMEGA",
+      "funcao": "executa e conclui",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "sistemak": {
+      "ia": "SISTEMA K",
+      "funcao": "documentos e servicos",
+      "arquivos": 103,
+      "bytes": 97019,
+      "pastas": {
+        "funcionamento-real": 103
+      },
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "ktp": {
+      "ia": "K-TP",
+      "funcao": "treinamento personalizado e treina as IAs",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "versoes/interna/treinamento/",
+        "funcionamento-real/"
+      ]
+    },
+    "kafortunado": {
+      "ia": "K-AFORTUNADO",
+      "funcao": "financas e empreendedorismo",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kalma": {
+      "ia": "K-ALMA",
+      "funcao": "saude e beleza",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kloja": {
+      "ia": "K.L",
+      "funcao": "so vende, a loja",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "komfome": {
+      "ia": "K-OMFOME",
+      "funcao": "so comida",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "klone": {
+      "ia": "K-LONE",
+      "funcao": "clona e recria personalizado, sem plagio",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kod": {
+      "ia": "K-O.D",
+      "funcao": "linguagem propria KORVIL",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "linguagem/",
+        "funcionamento-real/"
+      ]
+    }
+  },
+  "arquivos": [
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/README.md",
+      "tamanho": 300,
+      "sha": "eac45ff2090f48a56d0ccdf0215f568e01c9b391",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/buscador-importador.js",
+      "tamanho": 256,
+      "sha": "15c7740e89bc14f3d37c31d6ccc8db97769746b2",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/buscador-importador.py",
+      "tamanho": 797,
+      "sha": "ff1cb7ba7e2ead082332af1e7ae407fd9dbf6189",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/compactacao.js",
+      "tamanho": 237,
+      "sha": "26e9c058fb61a097287f6cc7376ad23758b883bd",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/corretor-identificador.js",
+      "tamanho": 309,
+      "sha": "3455f69b1eda437fc5993fc07e3b5ea066878988",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/index.html",
+      "tamanho": 3670,
+      "sha": "0d8e3fc4edeff03f5318e0351f93f236be511e6b",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "pagina",
+      "extensao": "html",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/konector.js",
+      "tamanho": 205,
+      "sha": "77ce4be5df7200a61eaa8eeb34abfadee7e12793",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/manifesto.json",
+      "tamanho": 1405,
+      "sha": "f77eedc1ed8f414cf682963f74c5e4bad28b4e7b",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/nucleo.js",
+      "tamanho": 2493,
+      "sha": "062922e2975e8f71d764b2da73f7327e1cab81f6",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/documentos/buscar-documento.js",
+      "tamanho": 675,
+      "sha": "12780470362cdf912bc743626385ed26dbb1f54d",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/documentos/buscar-documento.py",
+      "tamanho": 417,
+      "sha": "63719a8e095575378867f9ca64ca43ddd0ed635a",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/documentos/buscar-documento.schema.json",
+      "tamanho": 192,
+      "sha": "1bbf8c13f7784345332bf5ce6a63a0d64fe799e0",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/documentos/criar-documento.js",
+      "tamanho": 670,
+      "sha": "51a505697d9b887d015589072d07b182bc56626e",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/documentos/criar-documento.py",
+      "tamanho": 414,
+      "sha": "1aeacd953fef6416d00f0f3ce8bc591f0d1bb243",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/documentos/criar-documento.schema.json",
+      "tamanho": 191,
+      "sha": "53cfc1a6f1e233de69876d84336fced920beb346",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/documentos/editar-documento.js",
+      "tamanho": 675,
+      "sha": "645067d9e2468da801ce063bd8c89f5005e5d2a3",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/documentos/editar-documento.py",
+      "tamanho": 417,
+      "sha": "f081be6ab3262c4d9c9ff61bc979b17cd098801f",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/documentos/editar-documento.schema.json",
+      "tamanho": 192,
+      "sha": "5a8a8deca7e5832bc9b9684e760f725581824af0",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/documentos/exportar-documento.js",
+      "tamanho": 685,
+      "sha": "5159a08a1909c682f6c76c80c2d1ba2cfa4e3b2f",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/documentos/exportar-documento.py",
+      "tamanho": 423,
+      "sha": "2389cde8b7cb1513c3edccf97858e671affd7a25",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/documentos/exportar-documento.schema.json",
+      "tamanho": 194,
+      "sha": "6cce1f2d22ce29dac4168944c96e38db36f36fb6",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/documentos/versionar-documento.js",
+      "tamanho": 690,
+      "sha": "caa662c726dc05c9a90d03a72ae6542f009b9ef9",
+      "dona": "kor",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/documentos/versionar-documento.py",
+      "tamanho": 426,
+      "sha": "98e38d573796ddb83a7b315c9861c92ba1635e3d",
+      "dona": "kor",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/documentos/versionar-documento.schema.json",
+      "tamanho": 195,
+      "sha": "01b5ef115a90aa8ebef110740df5c543c4b4d108",
+      "dona": "kor",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/agenda/concluir-evento.js",
+      "tamanho": 654,
+      "sha": "3d33fb284d197663a63850cb28e09350f77b06db",
+      "dona": "omega",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/agenda/concluir-evento.py",
+      "tamanho": 406,
+      "sha": "b233a57c981c34b863d42cdf9b4055d9dc90878f",
+      "dona": "omega",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/agenda/concluir-evento.schema.json",
+      "tamanho": 187,
+      "sha": "60f55803d92f45768ac512ace2646534dbe26c28",
+      "dona": "omega",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/agenda/criar-evento.js",
+      "tamanho": 639,
+      "sha": "4fcf37441df1cee397f7146038a5d8111a1ffe97",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/agenda/criar-evento.py",
+      "tamanho": 397,
+      "sha": "e31c1c9faaacd757dfb74b0a2f8d4e9b24a18e2c",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/agenda/criar-evento.schema.json",
+      "tamanho": 184,
+      "sha": "d0aaf0d0a271dc5ad601dbe6072df375b54d28b2",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/agenda/lembrete.js",
+      "tamanho": 619,
+      "sha": "cb8c2bd40a5326484e2e43cc6b4798e16d5c3fb2",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/agenda/lembrete.py",
+      "tamanho": 385,
+      "sha": "7f505e8219a93d89765464a5cb172791717e7802",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/agenda/lembrete.schema.json",
+      "tamanho": 180,
+      "sha": "2fa53dc6e4ee7280c7cbeea34e841db1d104ecb8",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/agenda/listar-agenda.js",
+      "tamanho": 644,
+      "sha": "8ec4d2a68d976748055cc61e9b0e3dd111fd43dc",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/agenda/listar-agenda.py",
+      "tamanho": 400,
+      "sha": "f0434d55e7f2adb194658851b62dcc7134a0b7c4",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/agenda/listar-agenda.schema.json",
+      "tamanho": 185,
+      "sha": "6d139e9d92e0ad70412ee11c68b7ad895111e7b8",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/agenda/reagendar.js",
+      "tamanho": 624,
+      "sha": "671f323c646e8bdb668346624416d602c235fcbe",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/agenda/reagendar.py",
+      "tamanho": 388,
+      "sha": "67abfbc7d6a190f838e1152b65c5f62bd66a66b9",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/agenda/reagendar.schema.json",
+      "tamanho": 181,
+      "sha": "ac218e6e85106e42192d9de7846f3bf0e751cfc4",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/arquivos/backup-arquivos.js",
+      "tamanho": 662,
+      "sha": "273003c27d78b914c53173a60fe867c6936ca837",
+      "dona": "alfa",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/arquivos/backup-arquivos.py",
+      "tamanho": 410,
+      "sha": "ebab1d8b7f4909a5775de17045b03bcca9c4a0db",
+      "dona": "alfa",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/arquivos/backup-arquivos.schema.json",
+      "tamanho": 189,
+      "sha": "8e40eca844e86c420e8087207f622d7668964337",
+      "dona": "alfa",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/arquivos/buscar-arquivo.js",
+      "tamanho": 657,
+      "sha": "436d5bcba26db3b9d145b09c1b7738cd466c770c",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/arquivos/buscar-arquivo.py",
+      "tamanho": 407,
+      "sha": "b29ad5238aa01e7d0cd134dd75bb2677cbe22e52",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/arquivos/buscar-arquivo.schema.json",
+      "tamanho": 188,
+      "sha": "b7f2b50b6e9a89d033f1d3522740179835b8a023",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/arquivos/compartilhar.js",
+      "tamanho": 647,
+      "sha": "0844118fd2dc919c94b589aa31ee842123f66837",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/arquivos/compartilhar.py",
+      "tamanho": 401,
+      "sha": "76518c12d4937a68b0f5ee543704872b1a607b18",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/arquivos/compartilhar.schema.json",
+      "tamanho": 186,
+      "sha": "e23f7f1ba1ec922e21bba6df6b877af56a52165c",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/arquivos/guardar-arquivo.js",
+      "tamanho": 662,
+      "sha": "5b1ccbbd2045904bd00e76376b479bbaa0bb3598",
+      "dona": "alfa",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/arquivos/guardar-arquivo.py",
+      "tamanho": 410,
+      "sha": "d59e2a640b12d2428b80702f0e95015c38a097d6",
+      "dona": "alfa",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/arquivos/guardar-arquivo.schema.json",
+      "tamanho": 189,
+      "sha": "40d14456d17d08a05df064edef02363567b8e543",
+      "dona": "alfa",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/arquivos/organizar-pastas.js",
+      "tamanho": 667,
+      "sha": "486e38c4fff8962cb56964b7a187f69f8cc551bc",
+      "dona": "sok",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/arquivos/organizar-pastas.py",
+      "tamanho": 413,
+      "sha": "f8b9ae973442b03385c3d8306d60fe15e1828b37",
+      "dona": "sok",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/arquivos/organizar-pastas.schema.json",
+      "tamanho": 190,
+      "sha": "eafb1d295dd5f09a1942e872c25b48998c094fa5",
+      "dona": "sok",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/servicos/apresentacoes-base.js",
+      "tamanho": 677,
+      "sha": "57f5ccf458a6ee2611f8598738677d41fb0c5bc2",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/servicos/apresentacoes-base.py",
+      "tamanho": 419,
+      "sha": "b483f87d79e6c77c9cb384317961f4b830c14831",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/servicos/apresentacoes-base.schema.json",
+      "tamanho": 192,
+      "sha": "3bc0b6d300b8b20609afc33857158f70a8996e1e",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/servicos/contatos.js",
+      "tamanho": 627,
+      "sha": "7c81eef09d41ce8369a988a1155f6be77e313fe7",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/servicos/contatos.py",
+      "tamanho": 389,
+      "sha": "2c3123544a1e8a1c5c0ebfd6fc34f68426ca3a41",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/servicos/contatos.schema.json",
+      "tamanho": 182,
+      "sha": "d61051ceb8039f67ce377958415dde9830805254",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/servicos/formularios.js",
+      "tamanho": 642,
+      "sha": "f6b8ff29e29be17555b79411341561d7c3da4012",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/servicos/formularios.py",
+      "tamanho": 398,
+      "sha": "9cabc049fdd0820053fd1bab5e551220412ff2a3",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/servicos/formularios.schema.json",
+      "tamanho": 185,
+      "sha": "db07fb2eaaf9e5c17da52685dfe991e32a7b9eb6",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/servicos/planilhas-base.js",
+      "tamanho": 657,
+      "sha": "0d37c3aaea34f0ecb61ab3c940e9439f85e44454",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/servicos/planilhas-base.py",
+      "tamanho": 407,
+      "sha": "b9c43071a8e7158496ceeb32be5dd731dab83fda",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/servicos/planilhas-base.schema.json",
+      "tamanho": 188,
+      "sha": "0a7364838dc67f40f806be81ea81bb5f24810890",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/servicos/tarefas.js",
+      "tamanho": 622,
+      "sha": "c78ddb74df931dcbc9f4196175b7b25c6aab5ef1",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/servicos/tarefas.py",
+      "tamanho": 386,
+      "sha": "4e95c03a0277d37da7287715b662e874dc5da5d6",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/modulos/servicos/tarefas.schema.json",
+      "tamanho": 181,
+      "sha": "59871f5a4d31495742da752979e457dcf65a055a",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/testes/agenda-concluir-evento.md",
+      "tamanho": 165,
+      "sha": "877596d438f348748855953f90b4709a2173aa90",
+      "dona": "omega",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/testes/agenda-criar-evento.md",
+      "tamanho": 159,
+      "sha": "87d17b6661b5189c505a026caa050714932ccb73",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/testes/agenda-lembrete.md",
+      "tamanho": 151,
+      "sha": "dd26d8e71b11c1e4a8cc9c94197a18bd4fadfa79",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/testes/agenda-listar-agenda.md",
+      "tamanho": 161,
+      "sha": "50c9ce9d8e1a9ca961b1b56d72548dc542f26aa2",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/testes/agenda-reagendar.md",
+      "tamanho": 153,
+      "sha": "58d15b2af1761f0b1875d4266435ed0243a12246",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/testes/arquivos-backup-arquivos.md",
+      "tamanho": 165,
+      "sha": "9d27fbb9d5dd48f6fdc1c2ac2d62daa85beab465",
+      "dona": "alfa",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/testes/arquivos-buscar-arquivo.md",
+      "tamanho": 163,
+      "sha": "306a15c175759fb05241f976cd8f1025fac9b3c8",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/testes/arquivos-compartilhar.md",
+      "tamanho": 159,
+      "sha": "99eb6e46291cb96806c980b14cf247fe322fc123",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/testes/arquivos-guardar-arquivo.md",
+      "tamanho": 165,
+      "sha": "29febe680ca74ad5b78a76d8265b4c11d22f5abe",
+      "dona": "alfa",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/testes/arquivos-organizar-pastas.md",
+      "tamanho": 167,
+      "sha": "c41abab636a28125abb0252fb2f2c1abe96bc8b3",
+      "dona": "sok",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/testes/documentos-buscar-documento.md",
+      "tamanho": 167,
+      "sha": "1a78a070b58d83c2f6266b3856aec12e5e73a382",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/testes/documentos-criar-documento.md",
+      "tamanho": 165,
+      "sha": "90ed8d9780c3dbd9dbb5d34954622342838ebc65",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/testes/documentos-editar-documento.md",
+      "tamanho": 167,
+      "sha": "a5bb2859e36d38dfebc75e7b6a7ed8ffc18d5f56",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/testes/documentos-exportar-documento.md",
+      "tamanho": 171,
+      "sha": "86edeb2709aeacc7b732482bb9b50017a78e1f90",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/testes/documentos-versionar-documento.md",
+      "tamanho": 173,
+      "sha": "f7c55d533b3805732c5766d6a0705d89c081243d",
+      "dona": "kor",
+      "combinadas": [
+        "sistemak"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/testes/servicos-apresentacoes-base.md",
+      "tamanho": 171,
+      "sha": "58bcaf573f1a94d1da2539d2a6e099361dbba61e",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/testes/servicos-contatos.md",
+      "tamanho": 151,
+      "sha": "41d4e458f068d7e149d1736d830a5cd86d203805",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/testes/servicos-formularios.md",
+      "tamanho": 157,
+      "sha": "c1bc97d575177d2f4c8112e0f173fd94769cb59d",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/testes/servicos-planilhas-base.md",
+      "tamanho": 163,
+      "sha": "a59dfc58d7d5de027410ef8056f70fdbb71ebd16",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/testes/servicos-tarefas.md",
+      "tamanho": 149,
+      "sha": "2b71a6d08906ebd93c0c112463dc4601184b7fa3",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/reconhecimento-geral/README.md",
+      "tamanho": 837,
+      "sha": "10a25c57b51f569bec5193bf541a9a61fe102729",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/reconhecimento-geral/cerebro-aprendizado.js",
+      "tamanho": 1503,
+      "sha": "d8872329be8f417d48420ac08ae3e45d090de627",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/reconhecimento-geral/cerebro-aprendizado.py",
+      "tamanho": 934,
+      "sha": "f4020ad7a6a91c4adf7f46bde01719dbae5350ee",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/reconhecimento-geral/identificador-intencao.js",
+      "tamanho": 1212,
+      "sha": "51bb1e1e50281fc4ef37bde36dc9f1ce2ebd0386",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/reconhecimento-geral/identificador-intencao.py",
+      "tamanho": 1078,
+      "sha": "eab2cae7d43f0273fc9a8974208535e4c3b7a6d5",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/reconhecimento-geral/index.html",
+      "tamanho": 12930,
+      "sha": "8790d9ad01dc7a83fe86b84a5da92dbac8e348d3",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "pagina",
+      "extensao": "html",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/reconhecimento-geral/indice-criacoes.json",
+      "tamanho": 3618,
+      "sha": "a74e6c3bc06791ff8a68b6487985b00339db4db0",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/reconhecimento-geral/kod-konector-tempo-real.js",
+      "tamanho": 1843,
+      "sha": "8f178bf4f87b2cb549715c3bbb5a67d0396cf1ec",
+      "dona": "kod",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/reconhecimento-geral/manifesto-aprendizado.json",
+      "tamanho": 4815,
+      "sha": "46526afa52b869eee9803b902604e9f469dbdbb7",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/reconhecimento-geral/manifesto-reconhecimento.json",
+      "tamanho": 2427,
+      "sha": "487e019e419295d3fa54bb2f02216216f9d3cc3b",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/reconhecimento-geral/mapa-geral.js",
+      "tamanho": 12647,
+      "sha": "05980ccd3c60fb7e412020e9e3051d098a1ae22d",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/reconhecimento-geral/mapa-geral.json",
+      "tamanho": 12627,
+      "sha": "7b815fca198c9d4da5ffa36c9441df75f8e5c268",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/reconhecimento-geral/teste-reconhecimento.mjs",
+      "tamanho": 570,
+      "sha": "2d146d226b6619bd897ab5c36cddc15fe2fc9cc8",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "mjs",
+      "conteudoLido": false
+    },
+    {
+      "repo": "sistemak",
+      "caminho": "funcionamento-real/reconhecimento-geral/treinamento-da-ia.json",
+      "tamanho": 2105,
+      "sha": "28fe41d3ca430fd06114df61778f06e4d61e7eb3",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    }
+  ],
+  "funcoes": [],
+  "criacoes": [
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "laboratorio/renderizador.html"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "prompt-master/"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "cerebro/"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kai",
+      "dona": "kai",
+      "caminho": "prompt-master/index.html"
+    },
+    {
+      "repo": "kai",
+      "dona": "kai",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kbd",
+      "dona": "kbd",
+      "caminho": "versoes/interna/logica/"
+    },
+    {
+      "repo": "kbd",
+      "dona": "kbd",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kor",
+      "dona": "kor",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "konversa",
+      "dona": "konversa",
+      "caminho": "index.html (dicionario de pronuncia)"
+    },
+    {
+      "repo": "konversa",
+      "dona": "konversa",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "keditor",
+      "dona": "keditor",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "sok",
+      "dona": "sok",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "forja",
+      "dona": "forja",
+      "caminho": "k-onvertor/"
+    },
+    {
+      "repo": "forja",
+      "dona": "forja",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "omega",
+      "dona": "omega",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "sistemak",
+      "dona": "sistemak",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "ktp",
+      "dona": "ktp",
+      "caminho": "versoes/interna/treinamento/"
+    },
+    {
+      "repo": "ktp",
+      "dona": "ktp",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kafortunado",
+      "dona": "kafortunado",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kalma",
+      "dona": "kalma",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kloja",
+      "dona": "kloja",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "komfome",
+      "dona": "komfome",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "klone",
+      "dona": "klone",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kod",
+      "dona": "kod",
+      "caminho": "linguagem/"
+    },
+    {
+      "repo": "kod",
+      "dona": "kod",
+      "caminho": "funcionamento-real/"
+    }
+  ],
+  "resumo": {
+    "repositorios": 17,
+    "arquivos": 103,
+    "funcoes": 0,
+    "criacoes": 26,
+    "conteudosLidos": 0
+  },
+  "nota": "Indice inicial gerado do que ja e conhecido deste repositorio e das criacoes das 17 IAs. Ao abrir a pagina, o indexador le a arvore real dos 17 repositorios e atualiza este entendimento automaticamente."
+}

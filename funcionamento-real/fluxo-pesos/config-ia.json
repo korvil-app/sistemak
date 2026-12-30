@@ -1,0 +1,22 @@
+{
+  "ia": "SISTEMA K",
+  "fala": "Sistema K",
+  "repo": "korvil-app/sistemak",
+  "funcao": "documentos e servicos",
+  "faz": "documentos, agenda, arquivos, servicos",
+  "pagina": "https://korvil-app.github.io/sistemak/funcionamento-real/fluxo-pesos/",
+  "papelNoFluxo": "entende o proprio repo e todos, aprende com o uso e alimenta o Alfa",
+  "sequencia": [
+    "alfa guarda e lembra",
+    "kai entende, decide e comanda",
+    "kbd monta logica e codigo",
+    "kor ve camera, tela e imagem",
+    "konversa fala, ouve e traduz",
+    "forja constroi e instala",
+    "omega executa e conclui",
+    "ktp treina todas",
+    "alfa aprende e atualiza os pesos"
+  ],
+  "todasAoMesmoTempo": true,
+  "combinacoesPossiveisPorIdeia": 65536
+}
