@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SISTEMA K — Conta, permissões e notificações</title><style>*{box-sizing:border-box}body{margin:0;background:#050510;color:#eef;font-family:system-ui,Arial,sans-serif;padding:16px;max-width:860px;margin:auto}
+h1{font-size:22px}h2{font-size:17px;margin-top:26px}.card{background:#101024;border:1px solid #00bcd4;border-radius:16px;padding:14px;margin:10px 0}
+button{background:#00bcd4;color:#000;border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;margin:4px}
+button.sec{background:#1c1c38;color:#eef;border:1px solid #00bcd4}input,textarea,select{width:100%;background:#0a0a1c;color:#eef;border:1px solid #444;border-radius:10px;padding:10px;margin:5px 0}
+small{color:#aab}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tabs button{opacity:.55}.tabs button.on{opacity:1}
+details{background:#101024;border:1px solid #333;border-radius:14px;padding:12px;margin:8px 0}summary{cursor:pointer;font-weight:700}
+.switch{float:right}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#00bcd4;color:#000;padding:10px 18px;border-radius:99px;font-weight:700;display:none}
+img.logo{width:54px;height:54px;object-fit:contain;vertical-align:middle}video,canvas,img.prev{max-width:100%;border-radius:14px;background:#000}
+.orb{width:150px;height:150px;border-radius:50%;margin:20px auto;background:radial-gradient(circle at 35% 35%,#fff,#00bcd4 45%,#000);animation:p 2s infinite alternate}
+@keyframes p{from{transform:scale(.94)}to{transform:scale(1.05)}}.bar{height:14px;background:#222;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#00bcd4}
+a{color:#00bcd4}</style></head><body>
+<img class="logo" src="../icon.svg" onerror="this.remove()" alt=""> <b>SISTEMA K — Conta, permissões e notificações</b>
+<p><small>Funcionamento recriado de forma original para o KORVIL, grátis e no navegador, sem chave paga. Limites reais no README desta pasta.</small></p>
+<h2>Conta e perfil</h2><div class="card"><input id="nome" maxlength="15" placeholder="Nome (até 15)">
+<input id="email" placeholder="E-mail da conta"><button onclick="savePerfil()">Salvar perfil</button>
+<button class="sec" onclick="toast('Redefinir senha é feito no provedor da conta')">Redefinir palavra-passe</button></div>
+<h2>Tema, idioma e toque</h2><select id="tema"><option>Sistema</option><option>Claro</option><option>Escuro</option></select>
+<select id="idioma"><option>Portuguese</option><option>English</option><option>Español</option></select>
+<label><input type="checkbox" id="tatil" style="width:auto"> Feedback tátil (vibrar ao tocar)</label>
+<h2>Permissões</h2><div id="perms"></div>
+<h2>Notificações por canal</h2><div id="canais"></div>
+<button onclick="notificar()">Testar notificação</button><div class="toast" id="toast"></div>
+<script>const $=id=>document.getElementById(id);function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+const p=store.get('korvil-perfil',{});$('nome').value=p.nome||'';$('email').value=p.email||'';
+function savePerfil(){store.set('korvil-perfil',{nome:$('nome').value,email:$('email').value});toast('Perfil salvo')}
+['tema','idioma','tatil'].forEach(id=>{const v=store.get('korvil-'+id);if(v!==null)$(id)[id==='tatil'?'checked':'value']=v;
+ $(id).onchange=e=>{store.set('korvil-'+id,id==='tatil'?e.target.checked:e.target.value);if(id==='tatil'&&e.target.checked&&navigator.vibrate)navigator.vibrate(40);toast('Salvo')}});
+const PERMS=[['microphone','Microfone'],['camera','Câmera'],['notifications','Notificações'],['geolocation','Localização']];
+async function renderPerms(){$('perms').innerHTML='';for(const [k,nome] of PERMS){let st='não sei';
+ try{st=(await navigator.permissions.query({name:k})).state}catch(e){}
+ const d=document.createElement('div');d.className='card';d.innerHTML=`<b>${nome}</b>: ${st} <button>Pedir</button>`;
+ d.querySelector('button').onclick=async()=>{try{
+  if(k==='notifications')await Notification.requestPermission();
+  else if(k==='geolocation')navigator.geolocation.getCurrentPosition(()=>{},()=>{});
+  else{const s=await navigator.mediaDevices.getUserMedia(k==='camera'?{video:true}:{audio:true});s.getTracks().forEach(t=>t.stop())}
+ }catch(e){}renderPerms()};$('perms').appendChild(d)}}
+const CANAIS=['Principal','Chat omni/voz','Tarefas do agente'];
+function renderCanais(){const on=store.get('korvil-canais',{});$('canais').innerHTML='';
+ CANAIS.forEach(c=>{const d=document.createElement('div');d.className='card';
+ d.innerHTML=`<b>${c}</b><br><label><input type="checkbox" style="width:auto" ${on[c]!==false?'checked':''}> Mostrar</label>
+ <label><input type="checkbox" style="width:auto" ${on[c+'-sil']?'checked':''}> Silenciosa</label>
+ <label><input type="checkbox" style="width:auto" ${on[c+'-min']?'checked':''}> Minimizar</label>
+ <label><input type="checkbox" style="width:auto" ${on[c+'-lock']?'checked':''}> Tela de bloqueio</label>
+ <label><input type="checkbox" style="width:auto" ${on[c+'-dot']!==false?'checked':''}> Ponto no ícone</label>`;
+ const boxes=d.querySelectorAll('input'),keys=[c,c+'-sil',c+'-min',c+'-lock',c+'-dot'];
+ boxes.forEach((b,i)=>b.onchange=()=>{on[keys[i]]=b.checked;store.set('korvil-canais',on);toast('Canal salvo')});
+ $('canais').appendChild(d)})}
+async function notificar(){if(!('Notification' in window))return toast('Sem notificação neste navegador');
+ if(await Notification.requestPermission()==='granted')new Notification('KORVIL',{body:'Teste de notificação do SISTEMA K'});renderPerms()}
+renderPerms();renderCanais();</script></body></html>
