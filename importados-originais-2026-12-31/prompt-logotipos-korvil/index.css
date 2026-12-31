@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #050505;
+  --surface: #0c0c0c;
+  --surface-2: #141414;
+  --line: #2a2a2a;
+  --text: #f4f4f4;
+  --muted: #b3b3b3;
+  --accent: #22d3ee;
+  --font-display: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-display); }
+a { color: inherit; }
+button { font: inherit; }
+pre { font-family: var(--font-mono); }
