@@ -1,0 +1,57 @@
+{
+  "nome": "teclado-holografico",
+  "versao": "v4",
+  "marcador": "teclado-holografico v4 botoes-cantos-olhinho postagem 2026-12-31",
+  "dono": "Sistema K",
+  "local": "tecnologia/acessibilidade/teclado-holografico/v4/",
+  "padrao": false,
+  "teclado": {
+    "cor": "azul",
+    "orientacao": "horizontal",
+    "todas_teclas_pc": true,
+    "formatos": [
+      "stark-arco",
+      "dois-circulos"
+    ],
+    "engrenagem": "canto inferior esquerdo"
+  },
+  "mouses": {
+    "quantidade": 2,
+    "siglas": [
+      "E",
+      "D"
+    ],
+    "toque_rapido": "tecla",
+    "contato_continuo": "mouse com sobreposicao transparente e teclado translucido",
+    "soltar": "clique esquerdo",
+    "segurar_parado": "clique direito",
+    "separado_do_teclado": true,
+    "comunicacao": "so comando de contato"
+  },
+  "trio_voz": {
+    "base": "K-ONVERSA",
+    "itens": [
+      "microfone",
+      "alto-falante",
+      "telefone ao vivo"
+    ],
+    "posicao": "canto inferior direito, abaixo dos numeros, na direcao da setinha central e afastados"
+  },
+  "acompanhamento_tela": {
+    "dono": "K-O.R",
+    "automatico_ao_ativar": true,
+    "mostra_camera": false,
+    "olhinho": "ponta da barrinha de digitar, acima do Pause, piscando ao vivo"
+  },
+  "sincronizacao": {
+    "fluxo": "senha uma vez -> link -> recebedor so aceita",
+    "permanente_para_sempre": false,
+    "precisa": "servidor/sistema KORVIL"
+  },
+  "interligacao": {
+    "kor": "gesto/teclado-holografico-ativacao/v2/",
+    "konversa": "K-ONVERSA/voz/teclado-holografico-trio/v1/",
+    "armageddon": "vigilancia/bloqueio-teclado-holografico/v2/"
+  },
+  "teste_moto_g15": "pendente"
+}

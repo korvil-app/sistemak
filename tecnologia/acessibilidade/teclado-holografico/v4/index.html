@@ -1,0 +1,1650 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Teclado Holográfico KORVIL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{
+    min-height:100dvh;overflow:hidden;color:#cffafe;
+    font-family:"Rajdhani","Segoe UI",system-ui,sans-serif;
+    display:grid;place-items:center;
+    padding:8px 4px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:
+      radial-gradient(70% 50% at 50% 55%,rgba(0,120,255,.14),transparent 72%),
+      radial-gradient(35% 30% at 85% 5%,rgba(59,130,246,.10),transparent 70%),
+      #01040a;
+  }
+
+  .stage{container-type:inline-size;position:relative;width:min(calc(100vw - 8px),1400px);perspective:1500px}
+  .stage::before{
+    content:"";position:absolute;left:4%;right:4%;top:16%;bottom:-4%;pointer-events:none;
+    border-bottom:2px solid rgba(34,211,238,.35);border-radius:50%;
+    filter:drop-shadow(0 0 1.2cqw rgba(34,211,238,.7));
+  }
+
+  .visor{
+    position:relative;z-index:4;display:flex;align-items:center;
+    width:62%;margin:0 auto clamp(8px,1.2cqw,18px);padding:.3cqw 2.2cqw;cursor:pointer;
+    min-height:clamp(26px,3.6cqw,48px);
+    border:1px solid rgba(34,211,238,.45);
+    clip-path:polygon(1.6cqw 0,calc(100% - 1.6cqw) 0,100% 50%,calc(100% - 1.6cqw) 100%,1.6cqw 100%,0 50%);
+    background:rgba(0,60,130,.22);box-shadow:inset 0 0 2cqw rgba(0,140,255,.30);
+  }
+  .typed{flex:1;min-width:0;white-space:pre;overflow:hidden;
+    font-size:clamp(15px,2.2cqw,30px);font-weight:600;letter-spacing:.04em;color:#fff;
+    text-shadow:0 0 1.1cqw rgba(34,211,238,.95)}
+  .typed .cur{display:inline-block;width:3px;height:1.05em;vertical-align:-.15em;
+    background:#22d3ee;box-shadow:0 0 10px #22d3ee;animation:blink 1.05s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* ===== teclado: duas metades em arco, estilo Stark ===== */
+  .kb{position:relative;z-index:2;display:flex;gap:1.1cqw;margin:0 1.6cqw;transform:rotateX(9deg);transform-style:preserve-3d}
+  .half{min-width:0;display:flex;flex-direction:column;gap:.38cqw;
+    transition:transform .65s cubic-bezier(.2,1.2,.35,1)}
+  .half.left{flex:7;transform:rotateY(6deg) rotate(var(--rotL,0deg));transform-origin:96% 55%}
+  .half.right{flex:15.9;flex-direction:row;gap:1.1cqw;
+    transform:rotateY(-5deg) translateY(var(--liftR,0px));transform-origin:4% 55%}
+  .stage.dragging .half{transition:none}
+  .sec{min-width:0;display:flex;flex-direction:column;gap:.38cqw}
+  .sec.mainR{flex:8.25}.sec.nav{flex:3}.sec.numpad{flex:4}
+  .row{display:flex;gap:.38cqw}
+
+  .key{
+    --arc:0px;--tilt:0deg;
+    flex:1 1 0;min-width:0;margin:0;padding:0;cursor:pointer;
+    height:3.95cqw;min-height:24px;
+    display:grid;place-items:center;
+    font:inherit;font-size:clamp(9px,1.55cqw,23px);font-weight:600;letter-spacing:.03em;color:#a5f3fc;
+    background:linear-gradient(180deg,rgba(34,211,238,.10),rgba(0,80,180,.06));
+    border:1px solid rgba(34,211,238,.55);
+    clip-path:polygon(.55cqw 0,calc(100% - .55cqw) 0,100% .55cqw,100% calc(100% - .55cqw),calc(100% - .55cqw) 100%,.55cqw 100%,0 calc(100% - .55cqw),0 .55cqw);
+    box-shadow:inset 0 0 1cqw rgba(0,160,255,.22);
+    text-shadow:0 0 .7cqw rgba(34,211,238,.95);
+    transform:translateY(var(--arc)) rotate(var(--tilt));
+    transition:background .12s ease,box-shadow .12s ease;
+    user-select:none;-webkit-user-select:none;touch-action:none;
+  }
+  .row.fnrow .key{height:2.9cqw;min-height:19px}
+  .key.small{font-size:clamp(6px,1.12cqw,17px);letter-spacing:0}
+  .key.tiny{font-size:clamp(5px,.95cqw,14px);letter-spacing:0}
+  .key.fn{color:#dbeafe;border-color:rgba(96,165,250,.6);text-shadow:0 0 .7cqw rgba(96,165,250,.95)}
+  .key:active,.key.hit{
+    background:linear-gradient(180deg,rgba(34,211,238,.55),rgba(0,110,255,.5));color:#fff;
+    box-shadow:inset 0 0 2cqw rgba(34,211,238,.8),0 0 1.8cqw rgba(34,211,238,.9);
+  }
+  .key.on{background:linear-gradient(180deg,rgba(96,165,250,.65),rgba(37,99,235,.5));color:#fff;
+    box-shadow:inset 0 0 1.6cqw rgba(96,165,250,.8),0 0 1.4cqw rgba(96,165,250,.8)}
+  .spacer{flex:1 1 0;min-width:0}
+  .kb{transition:opacity .3s ease,filter .3s ease}
+  .stage.mouse-active .kb{opacity:.40;filter:saturate(.65) brightness(1.15)}
+
+  /* ===== dois mouses por cima do teclado: ponteiros E e D ===== */
+  .mouseoverlay{
+    position:fixed;z-index:40;pointer-events:none;opacity:0;
+    border:1px solid rgba(34,211,238,.55);
+    background:linear-gradient(180deg,rgba(34,211,238,.07),rgba(0,90,200,.05));
+    box-shadow:inset 0 0 34px rgba(0,140,255,.20),0 0 22px rgba(0,140,255,.28);
+    clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);
+    transition:opacity .28s ease;
+  }
+  .mouseoverlay.show{opacity:1}
+  .mouseoverlay canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .mouseoverlay .ovtag{
+    position:absolute;top:6px;font-size:12px;font-weight:700;letter-spacing:.14em;
+    padding:1px 8px;border:1px solid currentColor;background:rgba(1,10,24,.55);
+  }
+  .mouseoverlay .ovtag.e{left:10px;color:#22d3ee}
+  .mouseoverlay .ovtag.d{right:10px;color:#60a5fa}
+  .mouseptr{
+    position:fixed;left:0;top:0;z-index:65;width:36px;height:46px;pointer-events:none;
+    opacity:.62;transition:opacity .2s ease;will-change:transform;
+  }
+  .mouseptr.ptrE{color:#22d3ee;transform:translate(5vw,82vh)}
+  .mouseptr.ptrD{color:#60a5fa;transform:translate(calc(95vw - 36px),82vh)}
+  .mouseptr.active{opacity:1}
+  .mouseptr svg{display:block;width:28px;height:36px;overflow:visible;
+    filter:drop-shadow(0 0 7px currentColor);transition:transform .15s ease}
+  .mouseptr.active svg{transform:scale(1.14)}
+  .mouseptr .ptrbadge{
+    position:absolute;right:0;bottom:0;width:19px;height:19px;
+    display:grid;place-items:center;transform:rotate(45deg);
+    border:1.5px solid currentColor;background:rgba(1,12,28,.88);
+    box-shadow:0 0 9px currentColor;
+  }
+  .mouseptr .ptrbadge b{transform:rotate(-45deg);font-size:12px;font-weight:700;color:#fff;line-height:1}
+  .contactdot{
+    position:fixed;left:0;top:0;z-index:64;width:22px;height:22px;pointer-events:none;
+    border:1.5px solid currentColor;border-radius:50%;opacity:0;transition:opacity .15s ease;
+    box-shadow:0 0 12px currentColor,inset 0 0 8px currentColor;will-change:transform;
+  }
+  .contactdot.show{opacity:.95}
+  .contactdot.dotE{color:#22d3ee}.contactdot.dotD{color:#60a5fa}
+  .clickripple{
+    position:fixed;left:0;top:0;z-index:66;width:16px;height:16px;pointer-events:none;
+    border:2px solid currentColor;border-radius:50%;
+    animation:rippleout .55s ease-out forwards;
+  }
+  .clickripple.right{border-radius:0}
+  .clickripple.ripE{color:#22d3ee}.clickripple.ripD{color:#60a5fa}
+  @keyframes rippleout{
+    from{opacity:1;transform:translate(-50%,-50%) scale(.5) rotate(0deg)}
+    to{opacity:0;transform:translate(-50%,-50%) scale(3.1) rotate(45deg)}
+  }
+
+  /* ===== círculos do segundo teclado ===== */
+  .circle{
+    position:absolute;z-index:5;top:50%;width:17cqw;height:17cqw;
+    margin-top:-8.5cqw;pointer-events:none;opacity:0;transform:scale(.8);
+    transition:opacity .45s ease,transform .45s ease;
+    filter:drop-shadow(0 0 1cqw rgba(96,165,250,.9));
+  }
+  .circle.left{left:0}
+  .circle.right{right:0;transform:scale(.8) translateY(var(--liftR,0px))}
+  .stage[data-mode="1"] .circle{opacity:1;transform:scale(1)}
+  .stage[data-mode="1"] .circle.right{transform:scale(1) translateY(var(--liftR,0px))}
+  .stage.dragging .circle.right{transition:none}
+  .circle svg{width:100%;height:100%;overflow:visible;display:block}
+  .circle .hit{pointer-events:none;cursor:grab;touch-action:none}
+  .stage[data-mode="1"] .circle .hit{pointer-events:stroke}
+  .circle .hit:active{cursor:grabbing}
+  .stage[data-mode="1"] .circle.left .ringspin{animation:ringspin 10s linear infinite;transform-origin:50% 50%}
+  @keyframes ringspin{to{transform:rotate(360deg)}}
+  .circle:focus-visible{outline:2px solid #60a5fa;outline-offset:4px;border-radius:50%}
+
+  .switcher{position:relative;z-index:6;display:flex;align-items:center;justify-content:center;gap:12px;
+    margin-top:clamp(10px,1.4cqw,20px)}
+  .arrowbtn{
+    width:clamp(38px,4.4cqw,58px);height:clamp(38px,4.4cqw,58px);
+    margin:0;padding:0;cursor:pointer;border:0;background:transparent;
+    filter:drop-shadow(0 0 1.1cqw rgba(96,165,250,.95));transition:transform .18s ease;
+  }
+  .arrowbtn svg{display:block;width:100%;height:100%;overflow:visible}
+  .arrowbtn:active{transform:scale(.92)}
+  .arrowbtn:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
+  .dots{display:flex;gap:7px}
+  .dots i{width:7px;height:7px;transform:rotate(45deg);border:1px solid rgba(34,211,238,.7)}
+  .dots i.on{background:#60a5fa;border-color:#60a5fa;box-shadow:0 0 8px rgba(96,165,250,.95)}
+
+  /* ===== configurações: canto esquerdo de baixo, na direção da setinha, bem afastado dela ===== */
+  .gearbtn{
+    position:absolute;z-index:70;left:0;bottom:0;
+    width:clamp(38px,4.4cqw,58px);height:clamp(38px,4.4cqw,58px);
+    margin:0;padding:0;cursor:pointer;border:0;background:transparent;
+    filter:drop-shadow(0 0 8px rgba(96,165,250,.95));transition:transform .18s ease;
+  }
+  .gearbtn svg{display:block;width:100%;height:100%;overflow:visible}
+  .gearbtn:active{transform:scale(.92)}
+  .gearbtn:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}
+  /* ===== voz: ouvido + alto-falante + ao vivo juntos no canto direito de baixo,
+     embaixo do teclado numérico, na direção da setinha e bem afastados dela ===== */
+  .voicecluster{
+    position:absolute;z-index:70;right:0;bottom:0;
+    display:flex;align-items:center;gap:6px;
+  }
+  .micbtn{
+    position:relative;flex:0 0 auto;
+    width:clamp(38px,4.4cqw,58px);height:clamp(38px,4.4cqw,58px);
+    margin:0;padding:0;cursor:pointer;border:0;background:transparent;
+    filter:drop-shadow(0 0 8px rgba(96,165,250,.95));transition:transform .18s ease;
+  }
+  .livetag{
+    position:absolute;right:2px;bottom:calc(100% + 6px);padding:1px 7px;pointer-events:none;
+    font-size:10.5px;font-weight:700;letter-spacing:.16em;color:#fff;
+    border:1px solid #22d3ee;background:rgba(0,60,110,.75);
+    box-shadow:0 0 10px rgba(34,211,238,.8);
+    opacity:0;transform:translateY(4px);transition:opacity .2s ease,transform .2s ease;
+  }
+  .livetag.show{opacity:1;transform:none}
+  .micbtn .spkbody{fill:rgba(96,165,250,.35);stroke:#a5f3fc;stroke-width:3;stroke-linejoin:round}
+  .micbtn.speaking .spkbody{fill:#22d3ee;stroke:#fff}
+  .micbtn.speaking .micwave{opacity:1;animation:micwave 1.1s ease-in-out infinite}
+  .micbtn.speaking .micwave.w2{animation-delay:.22s}
+  .micbtn .phonebody{fill:none;stroke:#a5f3fc;stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round}
+  .micbtn.live{filter:drop-shadow(0 0 14px rgba(34,211,238,1))}
+  .micbtn.live .phonebody{stroke:#fff}
+  .micbtn.live .micwave{opacity:1;animation:micwave 1.1s ease-in-out infinite}
+  .micbtn.live .micwave.w2{animation-delay:.22s}
+  .micbtn.live::before{animation:micring 1.6s ease-out infinite}
+  .micbtn.live::after{animation:micring 1.6s ease-out .8s infinite}
+  .micbtn svg{display:block;width:100%;height:100%;overflow:visible}
+  .micbtn:active{transform:scale(.92)}
+  .micbtn:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}
+  .micbtn .micbody{fill:rgba(96,165,250,.25);stroke:#a5f3fc;stroke-width:3}
+  .micbtn .micarc{fill:none;stroke:#a5f3fc;stroke-width:3.4;stroke-linecap:round}
+  .micbtn .micwave{fill:none;stroke:#22d3ee;stroke-width:3;stroke-linecap:round;opacity:0}
+  .micbtn.listening{filter:drop-shadow(0 0 14px rgba(34,211,238,1))}
+  .micbtn.listening .micbody{fill:#22d3ee;stroke:#fff}
+  .micbtn.listening .micarc{stroke:#fff}
+  .micbtn.listening .micwave{opacity:1;animation:micwave 1.1s ease-in-out infinite}
+  .micbtn.listening .micwave.w2{animation-delay:.22s}
+  @keyframes micwave{0%,100%{opacity:.25}50%{opacity:1}}
+  .micbtn::before,.micbtn::after{
+    content:"";position:absolute;inset:2px;border:1.5px solid rgba(34,211,238,.85);
+    transform:rotate(45deg);opacity:0;pointer-events:none;
+  }
+  .micbtn.listening::before{animation:micring 1.6s ease-out infinite}
+  .micbtn.listening::after{animation:micring 1.6s ease-out .8s infinite}
+  @keyframes micring{
+    from{opacity:.9;transform:rotate(45deg) scale(1)}
+    to{opacity:0;transform:rotate(45deg) scale(1.75)}
+  }
+  .typed .interim{color:#67e8f9;opacity:.75;font-style:italic}
+  /* ===== acompanhamento de tela: olhinho na ponta da barrinha de digitar,
+     em cima do Pause, piscando ao vivo (sem imagem de câmera) ===== */
+  .eyefixed{flex:0 0 auto;width:clamp(32px,3.6cqw,44px);height:clamp(32px,3.6cqw,44px);margin-left:12px}
+  .eyefixed .eyebody{fill:none;stroke:#a5f3fc;stroke-width:3.2;stroke-linejoin:round}
+  .eyefixed .eyeiris{fill:rgba(96,165,250,.35);stroke:#a5f3fc;stroke-width:2.6}
+  .eyefixed .eyedot{fill:#a5f3fc}
+  .eyefixed.trackon{animation:eyepulse 1.6s ease-in-out infinite}
+  .eyefixed.trackon .eyeiris{fill:#22d3ee;stroke:#fff}
+  .eyefixed.trackon .eyedot{fill:#fff;animation:eyeblink 1.1s ease-in-out infinite}
+  .eyefixed.trackon::before{inset:5px;animation:eyering 1.8s ease-out infinite}
+  .eyefixed.trackon::after{inset:5px;animation:eyering 1.8s ease-out .9s infinite}
+  @keyframes eyeblink{0%,100%{opacity:1}50%{opacity:.12}}
+  @keyframes eyepulse{
+    0%,100%{filter:drop-shadow(0 0 7px rgba(34,211,238,.75))}
+    50%{filter:drop-shadow(0 0 16px rgba(34,211,238,1))}
+  }
+  @keyframes eyering{
+    from{opacity:.9;transform:rotate(45deg) scale(1)}
+    to{opacity:0;transform:rotate(45deg) scale(1.4)}
+  }
+  .trackframe{
+    position:fixed;z-index:3;pointer-events:none;opacity:0;transition:opacity .3s ease;
+  }
+  .trackframe.show{opacity:1}
+  .trackframe i{position:absolute;width:22px;height:22px;border:2px solid rgba(34,211,238,.75);
+    filter:drop-shadow(0 0 6px rgba(34,211,238,.8))}
+  .trackframe i.tl{left:0;top:0;border-right:0;border-bottom:0}
+  .trackframe i.tr{right:0;top:0;border-left:0;border-bottom:0}
+  .trackframe i.bl{left:0;bottom:0;border-right:0;border-top:0}
+  .trackframe i.br{right:0;bottom:0;border-left:0;border-top:0}
+  .trackframe .scanline{
+    position:absolute;left:2%;right:2%;height:1px;top:4%;
+    background:linear-gradient(90deg,transparent,rgba(34,211,238,.55),transparent);
+    animation:scanmove 4.5s ease-in-out infinite alternate;
+  }
+  @keyframes scanmove{from{top:4%}to{top:96%}}
+  .trackstatus{
+    position:fixed;z-index:62;left:62px;max-width:min(60vw,520px);
+    bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    padding:4px 10px;pointer-events:none;
+    font-size:12.5px;font-weight:700;letter-spacing:.05em;color:#a5f3fc;
+    border:1px solid rgba(34,211,238,.45);background:rgba(1,12,28,.72);
+    box-shadow:0 0 12px rgba(0,140,255,.35);
+    opacity:0;transform:translateY(6px);transition:opacity .25s ease,transform .25s ease;
+  }
+  .trackstatus.show{opacity:1;transform:none}
+  .trackstatus b{color:#fff}
+  .trackstatus .recdot{color:#22d3ee;animation:micwave 1.2s ease-in-out infinite}
+  .panel{
+    position:absolute;z-index:69;left:0;bottom:calc(clamp(38px,4.4cqw,58px) + 12px);
+    width:min(292px,calc(100vw - 16px));padding:12px 14px 14px;
+    max-height:min(58dvh,560px);overflow-y:auto;
+    background:rgba(2,18,38,.94);border:1px solid rgba(34,211,238,.65);
+    clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+    box-shadow:inset 0 0 18px rgba(0,120,255,.18);
+    filter:drop-shadow(0 0 14px rgba(0,140,255,.5));
+    opacity:0;transform:translateY(8px);pointer-events:none;
+    transition:opacity .22s ease,transform .22s ease;
+  }
+  .panel.open{opacity:1;transform:none;pointer-events:auto}
+  .panel h2{margin:0;font-size:17px;font-weight:700;letter-spacing:.06em;color:#fff;
+    text-shadow:0 0 10px rgba(34,211,238,.9)}
+  .panel .phead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .panel .closebtn{width:28px;height:28px;margin:0;padding:0;cursor:pointer;
+    background:transparent;border:1px solid rgba(96,165,250,.6);color:#a5f3fc;
+    font:inherit;font-size:15px;font-weight:700;line-height:1}
+  .setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:7px 0;border-top:1px solid rgba(34,211,238,.18);font-size:15px;font-weight:600}
+  .setrow strong{color:#fff;text-align:right;font-weight:700}
+  .setrow input[type="range"]{width:118px;accent-color:#22d3ee;cursor:pointer}
+  .setbtn{margin:0;padding:3px 12px;cursor:pointer;font:inherit;font-size:14px;font-weight:700;
+    color:#a5f3fc;background:rgba(0,60,130,.25);border:1px solid rgba(96,165,250,.6)}
+  .setbtn.on{color:#fff;background:linear-gradient(180deg,rgba(96,165,250,.65),rgba(37,99,235,.5));
+    box-shadow:0 0 12px rgba(96,165,250,.7)}
+  .setbtn:focus-visible,.panel .closebtn:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}
+  .mousehint{margin:0;padding:8px 0 2px;border-top:1px solid rgba(34,211,238,.18);
+    font-size:13.5px;font-weight:600;line-height:1.45;color:#a5f3fc}
+  .mousehint b{color:#fff}
+  .syncbox{padding:9px 0 2px;border-top:1px solid rgba(34,211,238,.18)}
+  .syncbox h3{margin:0 0 4px;font-size:15px;font-weight:700;letter-spacing:.05em;color:#fff;
+    text-shadow:0 0 9px rgba(34,211,238,.85)}
+  .syncbox p{margin:0 0 8px;font-size:13px;font-weight:600;line-height:1.4;color:#a5f3fc}
+  .syncrow{display:flex;gap:7px;margin-bottom:7px}
+  .syncinput{
+    flex:1 1 auto;min-width:0;margin:0;padding:7px 9px;font:inherit;font-size:14px;font-weight:600;
+    color:#fff;background:rgba(0,40,90,.45);border:1px solid rgba(96,165,250,.6);border-radius:0;
+  }
+  .syncinput::placeholder{color:rgba(165,243,252,.55)}
+  .syncinput:focus-visible{outline:2px solid #22d3ee;outline-offset:1px}
+  .syncrow .setbtn{flex:0 0 auto}
+  .pairlist{margin:4px 0 0;padding:0;list-style:none}
+  .pairlist li{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:6px 0;border-top:1px solid rgba(34,211,238,.16);font-size:13.5px;font-weight:700;color:#cffafe}
+  .pairlist .rm{padding:2px 9px}
+  .acceptbanner{
+    position:fixed;z-index:68;left:50%;top:calc(52px + env(safe-area-inset-top,0px));
+    transform:translate(-50%,-14px);opacity:0;pointer-events:none;
+    width:min(430px,calc(100vw - 20px));padding:13px 15px;text-align:center;
+    background:rgba(2,18,38,.95);border:1px solid rgba(34,211,238,.75);
+    clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+    box-shadow:inset 0 0 20px rgba(0,120,255,.22);
+    filter:drop-shadow(0 0 16px rgba(0,140,255,.55));
+    transition:opacity .25s ease,transform .25s ease;
+  }
+  .acceptbanner.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .acceptbanner h2{margin:0 0 4px;font-size:18px;font-weight:700;color:#fff;
+    text-shadow:0 0 10px rgba(34,211,238,.9)}
+  .acceptbanner p{margin:0 0 11px;font-size:14px;font-weight:600;color:#a5f3fc;line-height:1.4}
+  .acceptbanner .syncrow{justify-content:center;margin:0}
+  .pactions{display:flex;flex-wrap:wrap;gap:8px;padding-top:11px;border-top:1px solid rgba(34,211,238,.18)}
+  .pactions .setbtn{flex:1 1 auto;padding:7px 8px}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,14px);opacity:0;pointer-events:none;z-index:60;max-width:92vw;text-align:center;
+    background:#041a30;border:1px solid rgba(34,211,238,.7);color:#e0f2fe;
+    padding:9px 18px;border-radius:999px;font-size:14px;font-weight:700;
+    transition:opacity .25s ease,transform .25s ease;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){
+    .stage[data-mode="1"] .circle.left .ringspin,.typed .cur,
+    .micbtn.listening::before,.micbtn.listening::after,.micbtn.live::before,.micbtn.live::after,
+    .micbtn .micwave,.trackframe .scanline,.trackstatus .recdot,
+    .eyefixed.trackon,.eyefixed.trackon .eyedot,
+    .eyefixed.trackon::before,.eyefixed.trackon::after{animation:none}
+    .half,.circle,.panel,.gearbtn{transition-duration:.01s}
+  }
+</style>
+</head>
+<body>
+
+  <div class="stage" id="stage" data-mode="0" aria-label="Teclado holográfico KORVIL">
+    <div class="visor" id="visor" title="Toque para copiar o texto">
+      <span class="typed" id="typed"></span><button type="button" class="micbtn eyefixed trackon" id="eyeBtn" aria-label="Desativar acompanhamento de tela em tempo real" aria-pressed="true" title="Acompanhamento de tela em tempo real: clique para ativar/desativar">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 4 L92 50 L50 96 L8 50 Z" fill="rgba(30,58,138,.45)" stroke="#60a5fa" stroke-width="2.4"/>
+        <path d="M50 4 L92 50 L8 50 Z" fill="rgba(96,165,250,.22)"/>
+        <path d="M50 96 L92 50 L8 50 Z" fill="rgba(34,211,238,.14)"/>
+        <path class="eyebody" d="M18 50 Q50 22 82 50 Q50 78 18 50 Z"/>
+        <circle class="eyeiris" cx="50" cy="50" r="13"/>
+        <circle class="eyedot" cx="50" cy="50" r="4.5"/>
+      </svg>
+    </button>
+    </div>
+
+    <div class="kb" id="kb">
+      <div class="half left" id="halfL"></div>
+      <div class="half right" id="halfR">
+        <div class="sec mainR" id="mainR"></div>
+        <div class="sec nav" id="navSec"></div>
+        <div class="sec numpad" id="numpadSec"></div>
+      </div>
+    </div>
+
+    <!-- círculo esquerdo: gira o lado esquerdo -->
+    <div class="circle left" id="circleL" tabindex="-1" aria-hidden="true" aria-label="Girar o lado esquerdo do teclado" aria-valuemin="-20" aria-valuemax="20" aria-valuenow="0">
+      <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <g class="ringspin" stroke="#22d3ee">
+          <circle cx="100" cy="100" r="96" stroke-width="1.6" stroke-dasharray="26 10" opacity=".85"/>
+          <circle cx="100" cy="100" r="82" stroke-width="6" stroke-dasharray="42 14 8 14" opacity=".55"/>
+          <circle cx="100" cy="100" r="66" stroke-width="1.4" stroke-dasharray="4 7" opacity=".9"/>
+          <circle cx="100" cy="100" r="52" stroke-width="10" stroke-dasharray="30 18" opacity=".4"/>
+          <circle cx="100" cy="100" r="38" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="18 9"/>
+        </g>
+        <circle cx="100" cy="100" r="8" stroke="#60a5fa" stroke-width="1.8"/>
+        <path d="M100 86 L114 100 L100 114 L86 100 Z" stroke="#60a5fa" stroke-width="1.6"/>
+        <circle class="hit" cx="100" cy="100" r="88" stroke="rgba(0,0,0,0)" stroke-width="34"/>
+      </svg>
+    </div>
+
+    <!-- círculo direito: só sobe e desce o lado direito -->
+    <div class="circle right" id="circleR" tabindex="-1" aria-hidden="true" aria-label="Subir e descer o lado direito do teclado" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
+      <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <g stroke="#22d3ee">
+          <circle cx="100" cy="100" r="96" stroke-width="1.6" stroke-dasharray="26 10" opacity=".85"/>
+          <circle cx="100" cy="100" r="82" stroke-width="6" stroke-dasharray="42 14 8 14" opacity=".55"/>
+          <circle cx="100" cy="100" r="66" stroke-width="1.4" stroke-dasharray="4 7" opacity=".9"/>
+          <circle cx="100" cy="100" r="52" stroke-width="10" stroke-dasharray="30 18" opacity=".4"/>
+          <circle cx="100" cy="100" r="38" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="18 9"/>
+        </g>
+        <path d="M100 78 L114 96 L86 96 Z" fill="#60a5fa" opacity=".9"/>
+        <path d="M100 122 L114 104 L86 104 Z" fill="#60a5fa" opacity=".9"/>
+        <circle class="hit" cx="100" cy="100" r="88" stroke="rgba(0,0,0,0)" stroke-width="34"/>
+      </svg>
+    </div>
+
+    <!-- setinha embaixo do espaço: primeiro ⇄ segundo teclado -->
+    <div class="switcher">
+      <span class="dots" aria-hidden="true"><i class="on"></i><i></i></span>
+      <button type="button" class="arrowbtn" id="arrowBtn" aria-label="Mudar o tipo do teclado">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M50 4 L92 50 L50 96 L8 50 Z" fill="rgba(30,58,138,.45)" stroke="#60a5fa" stroke-width="2.4"/>
+          <path d="M50 4 L92 50 L8 50 Z" fill="rgba(96,165,250,.22)"/>
+          <path d="M50 96 L92 50 L8 50 Z" fill="rgba(34,211,238,.14)"/>
+          <path d="M50 4 L50 96 M8 50 L92 50" stroke="rgba(165,243,252,.65)" stroke-width="1.2"/>
+          <path d="M34 42 L50 60 L66 42" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+  <!-- configurações: canto esquerdo de baixo, na direção da setinha, clica e abre -->
+  <button type="button" class="gearbtn" id="gearBtn" aria-label="Abrir configurações" aria-expanded="false" aria-controls="panel">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M50 4 L92 50 L50 96 L8 50 Z" fill="rgba(30,58,138,.45)" stroke="#60a5fa" stroke-width="2.4"/>
+      <path d="M50 4 L92 50 L8 50 Z" fill="rgba(96,165,250,.22)"/>
+      <path d="M50 96 L92 50 L8 50 Z" fill="rgba(34,211,238,.14)"/>
+      <path d="M50 4 L50 96 M8 50 L92 50" stroke="rgba(165,243,252,.65)" stroke-width="1.2"/>
+      <circle cx="50" cy="50" r="13" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="7 6"/>
+      <circle cx="50" cy="50" r="3.5" fill="#fff"/>
+    </svg>
+  </button>
+
+
+  <!-- voz: ouvido (microfone) + alto-falante + telefone ao vivo, os três juntos
+       no canto direito de baixo, embaixo dos números -->
+  <div class="voicecluster" aria-label="Voz: microfone, alto-falante e ao vivo">
+    <button type="button" class="micbtn" id="micBtn" aria-label="Ativar microfone de reconhecimento de voz" aria-pressed="false" title="Ouvido — microfone: clique para ativar/desativar">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 4 L92 50 L50 96 L8 50 Z" fill="rgba(30,58,138,.45)" stroke="#60a5fa" stroke-width="2.4"/>
+        <path d="M50 4 L92 50 L8 50 Z" fill="rgba(96,165,250,.22)"/>
+        <path d="M50 96 L92 50 L8 50 Z" fill="rgba(34,211,238,.14)"/>
+        <path d="M50 4 L50 96 M8 50 L92 50" stroke="rgba(165,243,252,.45)" stroke-width="1.2"/>
+        <rect class="micbody" x="42" y="24" width="16" height="30" rx="8"/>
+        <path class="micarc" d="M33 44 a17 17 0 0 0 34 0"/>
+        <path class="micarc" d="M50 61 L50 72 M40 72 L60 72"/>
+        <path class="micwave" d="M26 36 a20 20 0 0 0 0 22"/>
+        <path class="micwave w2" d="M74 36 a20 20 0 0 1 0 22"/>
+      </svg>
+    </button>
+    <button type="button" class="micbtn" id="speakerBtn" aria-label="Alto-falante: ler o texto em voz alta" aria-pressed="false" title="Alto-falante: clique para ouvir o texto, clique de novo para parar">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 4 L92 50 L50 96 L8 50 Z" fill="rgba(30,58,138,.45)" stroke="#60a5fa" stroke-width="2.4"/>
+        <path d="M50 4 L92 50 L8 50 Z" fill="rgba(96,165,250,.22)"/>
+        <path d="M50 96 L92 50 L8 50 Z" fill="rgba(34,211,238,.14)"/>
+        <path d="M50 4 L50 96 M8 50 L92 50" stroke="rgba(165,243,252,.45)" stroke-width="1.2"/>
+        <path class="spkbody" d="M30 42 L42 42 L58 28 L58 72 L42 58 L30 58 Z"/>
+        <path class="micwave" d="M66 40 a15 15 0 0 1 0 20"/>
+        <path class="micwave w2" d="M74 33 a25 25 0 0 1 0 34"/>
+      </svg>
+    </button>
+    <button type="button" class="micbtn" id="liveBtn" aria-label="Ativar conversa ao vivo: ouvido e alto-falante juntos" aria-pressed="false" title="Ao vivo: ouvido + alto-falante juntos, clique para ativar/desativar">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 4 L92 50 L50 96 L8 50 Z" fill="rgba(30,58,138,.45)" stroke="#60a5fa" stroke-width="2.4"/>
+        <path d="M50 4 L92 50 L8 50 Z" fill="rgba(96,165,250,.22)"/>
+        <path d="M50 96 L92 50 L8 50 Z" fill="rgba(34,211,238,.14)"/>
+        <path d="M50 4 L50 96 M8 50 L92 50" stroke="rgba(165,243,252,.45)" stroke-width="1.2"/>
+        <path class="phonebody" d="M34 26 q-4 0 -4 6 q0 22 14 34 q10 9 22 11 q5 1 7 -4 l2 -6 q1 -4 -3 -6 l-8 -3 q-3 -1 -6 1 l-3 3 q-9 -6 -13 -15 l3 -3 q2 -3 1 -6 l-3 -8 q-2 -4 -6 -4 Z"/>
+        <path class="micwave" d="M62 24 a16 16 0 0 1 12 12"/>
+        <path class="micwave w2" d="M62 15 a26 26 0 0 1 21 21"/>
+      </svg>
+    </button>
+    <span class="livetag" id="liveTag" aria-hidden="true">AO VIVO</span>
+  </div>
+
+  <section class="panel" id="panel" aria-label="Configurações" hidden>
+    <div class="phead">
+      <h2>Configurações</h2>
+      <button type="button" class="closebtn" id="panelClose" aria-label="Fechar configurações">✕</button>
+    </div>
+    <div class="setrow"><span>Rede</span><strong id="setNet">Procurando…</strong></div>
+    <div class="setrow"><span>Teclado</span><strong id="setModeTxt">Teclado 1</strong></div>
+    <div class="setrow"><label for="setSize">Tamanho</label><input type="range" id="setSize" min="70" max="100" step="1" value="100"></div>
+    <div class="setrow"><label for="setGlow">Brilho</label><input type="range" id="setGlow" min="60" max="140" step="5" value="100"></div>
+    <div class="setrow"><span>Vibração</span><button type="button" class="setbtn on" id="setVib" aria-pressed="true">Ligada</button></div>
+    <div class="setrow"><span>Som das teclas</span><button type="button" class="setbtn" id="setSom" aria-pressed="false">Desligado</button></div>
+    <div class="setrow"><span>Mouse E + D</span><button type="button" class="setbtn on" id="setMouse" aria-pressed="true">Ligado</button></div>
+    <div class="setrow"><span>Microfone (ouvido)</span><button type="button" class="setbtn" id="setMic" aria-pressed="false">Desligado</button></div>
+    <div class="setrow"><span>Alto-falante (voz)</span><button type="button" class="setbtn" id="setSpeaker">Ler texto</button></div>
+    <div class="setrow"><span>Ao vivo (telefone)</span><button type="button" class="setbtn" id="setLive" aria-pressed="false">Desligado</button></div>
+    <div class="setrow"><span>Acompanhamento de tela</span><button type="button" class="setbtn on" id="setTrack" aria-pressed="true">Ligado</button></div>
+    <p class="mousehint"><b>Toque rápido</b> numa tecla = digita. <b>Encostou e segurou</b> sobre o teclado = vira mouse: aparece a tela transparente, o teclado fica translúcido e os ponteiros <b>E</b> (esquerda) e <b>D</b> (direita) se movem, os dois ao mesmo tempo. <b>Soltar</b> = clique esquerdo. <b>Segurar parado</b> = clique direito. Tirou a mão, a tela some e o teclado volta. No canto direito de baixo, embaixo dos números e na direção da setinha, os três juntos: <b>microfone</b> (ouvido — reconhece sua voz e digita), <b>alto-falante</b> (lê o texto em voz alta) e <b>telefone ao vivo</b> (ouvido + voz juntos: você fala, ele digita e responde falando). Clica pra ativar, clica de novo pra desativar. A <b>engrenagem</b> fica no canto esquerdo de baixo, também na direção da setinha. O <b>olhinho piscando</b> na ponta da barrinha de digitar, em cima do Pause, é a <b>visualização ao vivo do acompanhamento de tela em tempo real</b>: já vem ativo automático junto com o teclado, sem mostrar câmera — ele acompanha e identifica o que acontece na tela.</p>
+    <div class="syncbox" aria-label="Sincronização e pareamento">
+      <h3>Sincronização</h3>
+      <p id="syncStatus">Nenhum aparelho pareado ainda.</p>
+      <div class="syncrow">
+        <input class="syncinput" id="syncPass" type="password" autocomplete="off" placeholder="Coloque qualquer senha" aria-label="Senha para conectar">
+        <button type="button" class="setbtn" id="syncGen">Gerar link</button>
+      </div>
+      <div class="syncrow">
+        <input class="syncinput" id="syncLink" type="text" readonly placeholder="O link/código aparece aqui" aria-label="Link de pareamento gerado">
+        <button type="button" class="setbtn" id="syncCopy">Copiar</button>
+      </div>
+      <div class="syncrow">
+        <input class="syncinput" id="syncCode" type="text" autocomplete="off" placeholder="Recebeu um código? Cole aqui" aria-label="Código de pareamento recebido">
+        <button type="button" class="setbtn" id="syncAccept">Aceitar</button>
+      </div>
+      <p>Quem recebe só abre e aceita — sem colocar a senha de novo. Neste arquivo o pareamento fica ativo nesta sessão; a sincronização permanente entre aparelhos entra no sistema KORVIL com servidor.</p>
+      <ul class="pairlist" id="pairList"></ul>
+    </div>
+    <div class="pactions">
+      <button type="button" class="setbtn" id="actCopy">Copiar texto</button>
+      <button type="button" class="setbtn" id="actDown">Baixar arquivo</button>
+      <button type="button" class="setbtn" id="actCode">Copiar código</button>
+    </div>
+  </section>
+  </div>
+
+  <!-- moldura do acompanhamento de tela: acompanha o teclado, sem câmera por baixo -->
+  <div class="trackframe show" id="trackFrame" aria-hidden="true">
+    <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+    <span class="scanline"></span>
+  </div>
+  <div class="trackstatus show" id="trackStatus" role="status" aria-label="Acompanhamento de tela em tempo real"></div>
+
+  <!-- tela transparente do mouse: aparece no contato contínuo, some ao tirar a mão -->
+  <div class="mouseoverlay" id="mouseOverlay" aria-hidden="true">
+    <canvas id="mouseCanvas"></canvas>
+    <span class="ovtag e">E · ESQUERDA</span>
+    <span class="ovtag d">D · DIREITA</span>
+  </div>
+  <div class="contactdot dotE" id="dotE" aria-hidden="true"></div>
+  <div class="contactdot dotD" id="dotD" aria-hidden="true"></div>
+  <div class="mouseptr ptrE" id="ptrE" role="img" aria-label="Ponteiro do mouse da mão esquerda (E)">
+    <svg viewBox="0 0 28 36" aria-hidden="true"><path d="M3 2 L24 20 L14.5 21.5 L19 32 L14.5 34 L10 23.5 L3 30 Z" fill="rgba(1,16,34,.9)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    <span class="ptrbadge"><b>E</b></span>
+  </div>
+  <div class="mouseptr ptrD" id="ptrD" role="img" aria-label="Ponteiro do mouse da mão direita (D)">
+    <svg viewBox="0 0 28 36" aria-hidden="true"><path d="M3 2 L24 20 L14.5 21.5 L19 32 L14.5 34 L10 23.5 L3 30 Z" fill="rgba(1,16,34,.9)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    <span class="ptrbadge"><b>D</b></span>
+  </div>
+
+  <!-- pareamento recebido pelo link: só aceitar, sem senha de novo -->
+  <section class="acceptbanner" id="acceptBanner" aria-label="Pareamento recebido" hidden>
+    <h2>Pareamento recebido ⚡</h2>
+    <p id="acceptTxt">Um aparelho quer sincronizar com este teclado. É só aceitar — não precisa colocar senha de novo.</p>
+    <div class="syncrow">
+      <button type="button" class="setbtn on" id="acceptYes">Aceitar</button>
+      <button type="button" class="setbtn" id="acceptNo">Recusar</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var typed=document.getElementById('typed');
+  var text='',pos=0,shift=false,caps=false,numLock=true,insertMode=false;
+  var vibOn=true,somOn=false,mouseOn=true,micInterim='';
+  var mods={CTRL:false,ALT:false,WIN:false,MENU:false};
+
+  var S=null;
+  var leftRows=[
+    [['ESC',1],['F1',1],['F2',1],['F3',1],['F4',1],['F5',1],['F6',1]],
+    [['`',1],['1',1],['2',1],['3',1],['4',1],['5',1],['6',1]],
+    [['TAB',1.5],['Q',1],['W',1],['E',1],['R',1],['T',1],[S,.5]],
+    [['CAPS',1.75],['A',1],['S',1],['D',1],['F',1],['G',1],[S,.25]],
+    [['SHIFT',2],['Z',1],['X',1],['C',1],['V',1],['B',1]],
+    [['CTRL',1.25],['WIN',1.25],['ALT',1.25],['SPACE',3.25]]
+  ];
+  var mainRightRows=[
+    [['F7',1],['F8',1],['F9',1],['F10',1],['F11',1],['F12',1],[S,2.25]],
+    [['7',1],['8',1],['9',1],['0',1],['-',1],['=',1],['BACK',2.25]],
+    [[S,.5],['Y',1],['U',1],['I',1],['O',1],['P',1],['[',1],[']',1],['\\',1.25]],
+    [[S,.25],['H',1],['J',1],['K',1],['L',1],['Ç',1],[';',1],["'",1],['ENTER',1.25]],
+    [['N',1],['M',1],[',',1],['.',1],['/',1],['SHIFT',3.25]],
+    [['SPACE',3],['ALTGR',1.25],['WIN',1.25],['MENU',1.25],['CTRL',1.5]]
+  ];
+  var navRows=[
+    [['PRTSC',1],['SCRLK',1],['PAUSE',1]],
+    [['INS',1],['HOME',1],['PGUP',1]],
+    [['DEL',1],['END',1],['PGDN',1]],
+    [[S,3]],
+    [[S,1],['UP',1],[S,1]],
+    [['LEFT',1],['DOWN',1],['RIGHT',1]]
+  ];
+  var numpadRows=[
+    [[S,4]],
+    [['NUM',1],['NP/',1],['NP*',1],['NP-',1]],
+    [['NP7',1],['NP8',1],['NP9',1],['NP+',1]],
+    [['NP4',1],['NP5',1],['NP6',1],[S,1]],
+    [['NP1',1],['NP2',1],['NP3',1],['NPENTER',1]],
+    [['NP0',2],['NP.',1],[S,1]]
+  ];
+  var labels={
+    ESC:'Esc',TAB:'Tab ⇥',CAPS:'Caps',SHIFT:'Shift ⇧',BACK:'⌫',ENTER:'Enter ⏎',
+    CTRL:'Ctrl',WIN:'Win',ALT:'Alt',ALTGR:'AltGr',MENU:'Menu',SPACE:'',
+    PRTSC:'PrtSc',SCRLK:'ScrLk',PAUSE:'Pause',INS:'Ins',HOME:'Home',PGUP:'PgUp',
+    DEL:'Del',END:'End',PGDN:'PgDn',UP:'↑',DOWN:'↓',LEFT:'←',RIGHT:'→',
+    NUM:'Num',NPENTER:'⏎'
+  };
+  var ariaNames={
+    BACK:'Apagar (Backspace)',ENTER:'Enter',SPACE:'Espaço',SHIFT:'Shift (maiúsculas)',
+    CAPS:'Caps Lock',TAB:'Tab',ESC:'Esc',CTRL:'Ctrl',ALT:'Alt',ALTGR:'AltGr',WIN:'Windows',
+    MENU:'Menu',PRTSC:'PrtSc',SCRLK:'Scroll Lock',PAUSE:'Pause Break',
+    INS:'Insert',HOME:'Home',PGUP:'Page Up',DEL:'Delete',END:'End',PGDN:'Page Down',
+    UP:'Seta para cima',DOWN:'Seta para baixo',LEFT:'Seta para esquerda',RIGHT:'Seta para direita',
+    NUM:'Num Lock',NPENTER:'Enter do teclado numérico'
+  };
+  var fnKeys={ESC:1,TAB:1,CAPS:1,SHIFT:1,BACK:1,ENTER:1,CTRL:1,WIN:1,ALT:1,ALTGR:1,MENU:1,
+    PRTSC:1,SCRLK:1,PAUSE:1,INS:1,HOME:1,PGUP:1,DEL:1,END:1,PGDN:1,
+    UP:1,DOWN:1,LEFT:1,RIGHT:1,NUM:1,NPENTER:1};
+  function label(k){
+    if(labels[k]!==undefined)return labels[k];
+    if(k.indexOf('NP')===0)return k.slice(2);
+    return k;
+  }
+  function makeKey(k,w,arc,tilt){
+    if(k===null){
+      var sp=document.createElement('span');
+      sp.className='spacer';sp.style.flexGrow=w;sp.setAttribute('aria-hidden','true');
+      return sp;
+    }
+    var b=document.createElement('button');
+    b.type='button';
+    var lab=label(k);
+    b.className='key'+(fnKeys[k]||/^F\d+$/.test(k)?' fn':'')
+      +(lab.length>=5?' tiny':lab.length>=3?' small':'')
+      +(k==='SHIFT'?' shiftkey':'')+(k==='CAPS'?' capskey':'')+(k==='NUM'?' numkey on':'')
+      +((k==='CTRL'||k==='ALT'||k==='ALTGR'||k==='WIN'||k==='MENU')?' modkey mod-'+k:'');
+    b.textContent=lab;
+    b.style.flexGrow=w;
+    b.style.setProperty('--arc',arc+'cqw');
+    b.style.setProperty('--tilt',tilt+'deg');
+    b.setAttribute('aria-label',ariaNames[k]||(k.indexOf('NP')===0?'Numérico '+k.slice(2):k));
+    b.dataset.key=k;
+    return b;
+  }
+  function buildSection(el,rows,base,span){
+    rows.forEach(function(row,r){
+      var rowEl=document.createElement('div');
+      rowEl.className='row'+(r===0?' fnrow':'');
+      var total=row.reduce(function(a,c){return a+c[1];},0),cursor=0;
+      row.forEach(function(cell){
+        var t=base+span*((cursor+cell[1]/2)/total);
+        var d=(t-0.40)*2;
+        var arc=(d*d*0.85).toFixed(2);
+        var tilt=(d*2.6).toFixed(2);
+        cursor+=cell[1];
+        rowEl.appendChild(makeKey(cell[0],cell[1],arc,tilt));
+      });
+      el.appendChild(rowEl);
+    });
+  }
+  buildSection(document.getElementById('halfL'),leftRows,0,0.30);
+  buildSection(document.getElementById('mainR'),mainRightRows,0.30,0.36);
+  buildSection(document.getElementById('navSec'),navRows,0.68,0.13);
+  buildSection(document.getElementById('numpadSec'),numpadRows,0.83,0.17);
+
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function render(){
+    typed.innerHTML=esc(text.slice(0,pos))+'<span class="cur"></span>'
+      +(micInterim?'<span class="interim">'+esc(micInterim)+'</span>':'')
+      +esc(text.slice(pos));
+    typed.scrollLeft=typed.scrollWidth;
+  }
+  function insert(s){
+    if(insertMode&&pos<text.length)text=text.slice(0,pos)+s+text.slice(pos+s.length);
+    else text=text.slice(0,pos)+s+text.slice(pos);
+    pos+=s.length;render();
+  }
+  var shiftMap={'`':'~','1':'!','2':'@','3':'#','4':'$','5':'%','6':'^','7':'&','8':'*',
+    '9':'(','0':')','-':'_','=':'+','[':'{',']':'}','\\':'|',';':':',"'":'"',',':'<','.':'>','/':'?'};
+  function refreshMods(){
+    document.querySelectorAll('.shiftkey').forEach(function(el){el.classList.toggle('on',shift);});
+    var c=document.querySelector('.capskey');if(c)c.classList.toggle('on',caps);
+    var n=document.querySelector('.numkey');if(n)n.classList.toggle('on',numLock);
+    ['CTRL','ALT','WIN','MENU'].forEach(function(m){
+      document.querySelectorAll('.mod-'+m).forEach(function(el){el.classList.toggle('on',mods[m]);});
+    });
+    document.querySelectorAll('.mod-ALTGR').forEach(function(el){el.classList.toggle('on',mods.ALT);});
+  }
+  function clearMods(){mods={CTRL:false,ALT:false,WIN:false,MENU:false};refreshMods();}
+  var AC=null;
+  function blip(){
+    try{
+      AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+      if(AC.state==='suspended')AC.resume();
+      var o=AC.createOscillator(),g=AC.createGain();
+      o.type='sine';o.frequency.value=880;
+      g.gain.setValueAtTime(.05,AC.currentTime);
+      g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.07);
+      o.connect(g);g.connect(AC.destination);
+      o.start();o.stop(AC.currentTime+.08);
+    }catch(err){}
+  }
+  function press(k,btn){
+    if(btn){btn.classList.add('hit');setTimeout(function(){btn.classList.remove('hit');},140);}
+    if(vibOn&&navigator.vibrate)navigator.vibrate(8);
+    if(somOn)blip();
+    trackEvent('Tecla '+(label(k)||'Espaço'));
+    if(k==='SHIFT'){shift=!shift;refreshMods();return;}
+    if(k==='CAPS'){caps=!caps;refreshMods();return;}
+    if(k==='NUM'){numLock=!numLock;refreshMods();return;}
+    if(k==='CTRL'||k==='WIN'||k==='MENU'){mods[k]=!mods[k];refreshMods();return;}
+    if(k==='ALT'||k==='ALTGR'){mods.ALT=!mods.ALT;refreshMods();return;}
+    if(k==='SCRLK'||k==='PAUSE'){
+      if(btn)btn.classList.toggle('on');
+      showToast(k==='SCRLK'?'Scroll Lock':'Pause Break');
+      return;
+    }
+    if(k==='ESC'){text='';pos=0;shift=false;clearMods();refreshMods();render();return;}
+    if(k==='PRTSC'){if(text)copyText(text,'Texto copiado ⚡');return;}
+    if(/^F\d+$/.test(k)){showToast(k);return;}
+    if(k==='INS'){insertMode=!insertMode;if(btn)btn.classList.toggle('on',insertMode);
+      showToast(insertMode?'Insert: sobrescrever':'Insert: inserir');return;}
+    if(k==='BACK'){if(pos>0){text=text.slice(0,pos-1)+text.slice(pos);pos--;render();}return;}
+    if(k==='DEL'){if(pos<text.length){text=text.slice(0,pos)+text.slice(pos+1);render();}return;}
+    if(k==='LEFT'){pos=Math.max(0,pos-1);render();return;}
+    if(k==='RIGHT'){pos=Math.min(text.length,pos+1);render();return;}
+    if(k==='HOME'||k==='UP'||k==='PGUP'){pos=0;render();return;}
+    if(k==='END'||k==='DOWN'||k==='PGDN'){pos=text.length;render();return;}
+    if(k==='TAB'){insert('    ');return;}
+    if(k==='ENTER'||k==='NPENTER'){insert(' ⏎ ');return;}
+    if(k==='SPACE'){insert(' ');return;}
+    if(k.indexOf('NP')===0){
+      var np=k.slice(2);
+      if(!numLock){
+        var nav={'7':'HOME','8':'UP','9':'PGUP','4':'LEFT','6':'RIGHT','1':'END','2':'DOWN','3':'PGDN','0':'INS','.':'DEL'};
+        if(nav[np]){press(nav[np]);return;}
+      }
+      insert(np);return;
+    }
+    if(mods.CTRL||mods.ALT||mods.WIN||mods.MENU){
+      var combo=[];
+      if(mods.CTRL)combo.push('Ctrl');
+      if(mods.ALT)combo.push('Alt');
+      if(mods.WIN)combo.push('Win');
+      if(mods.MENU)combo.push('Menu');
+      combo.push(k);
+      showToast(combo.join(' + '));
+      clearMods();shift=false;refreshMods();
+      return;
+    }
+    var ch=k;
+    if(/[A-ZÇ]/.test(k))ch=(caps!==shift)?k:k.toLowerCase();
+    else if(shift&&shiftMap[k])ch=shiftMap[k];
+    insert(ch);
+    if(shift){shift=false;refreshMods();}
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.key==='Backspace'){press('BACK');e.preventDefault();}
+    else if(e.key==='Delete')press('DEL');
+    else if(e.key==='Enter')press('ENTER');
+    else if(e.key==='ArrowLeft')press('LEFT');
+    else if(e.key==='ArrowRight')press('RIGHT');
+    else if(e.key==='Home')press('HOME');
+    else if(e.key==='End')press('END');
+    else if(e.key===' '&&document.activeElement===document.body){press('SPACE');e.preventDefault();}
+    else if(e.key&&e.key.length===1){insert(e.key);}
+  });
+
+  /* ============================================================
+     SISTEMA MOUSE — separado do sistema teclado, sem mistura:
+     · tela do mouse fechada  → só teclado (toque rápido digita)
+     · contato contínuo (segurar um instante ou arrastar)
+       → abre a tela transparente sobre o teclado translúcido,
+         ponteiros E (esquerda) e D (direita), um pra cada mão,
+         os dois ao mesmo tempo e sem conflito
+     · tela do mouse aberta   → só mouse, nenhum toque digita
+     · soltar = clique esquerdo · segurar parado = clique direito
+     · tirou as mãos → a tela some e o teclado volta ao normal
+     Reconhecimento automático por tempo + movimento + lado da tela.
+     ============================================================ */
+  var kbEl=document.getElementById('kb');
+  var overlay=document.getElementById('mouseOverlay');
+  var ovCanvas=document.getElementById('mouseCanvas');
+  var ovCtx=ovCanvas.getContext('2d');
+  var ptrs={
+    E:{el:document.getElementById('ptrE'),dot:document.getElementById('dotE'),x:0,y:0,contact:null,color:'#22d3ee'},
+    D:{el:document.getElementById('ptrD'),dot:document.getElementById('dotD'),x:0,y:0,contact:null,color:'#60a5fa'}
+  };
+  var tracks={},mouseActive=0,ovRect=null,ovFading=false;
+  var HOLD_MS=230,TAP_MOVE=14,RIGHT_MS=780;
+
+  function placePtr(side,x,y){
+    var p=ptrs[side];
+    p.x=Math.max(0,Math.min(window.innerWidth-38,x));
+    p.y=Math.max(0,Math.min(window.innerHeight-50,y));
+    p.el.style.transform='translate('+p.x+'px,'+p.y+'px)';
+  }
+  function parkPtrs(){
+    placePtr('E',Math.max(8,window.innerWidth*0.05),window.innerHeight*0.82);
+    placePtr('D',window.innerWidth*0.95-38,window.innerHeight*0.82);
+  }
+  parkPtrs();
+  window.addEventListener('resize',function(){
+    placePtr('E',ptrs.E.x,ptrs.E.y);placePtr('D',ptrs.D.x,ptrs.D.y);
+    if(mouseActive>0)fitOverlay();
+  });
+  function showDot(side,x,y,on){
+    var d=ptrs[side].dot;
+    if(on)d.style.transform='translate('+(x-11)+'px,'+(y-11)+'px)';
+    d.classList.toggle('show',!!on);
+  }
+  function fitOverlay(){
+    var r=kbEl.getBoundingClientRect(),pad=12;
+    var left=Math.max(2,r.left-pad),top=Math.max(2,r.top-pad);
+    var w=Math.min(window.innerWidth-4,r.width+pad*2),h=r.height+pad*2;
+    overlay.style.left=left+'px';overlay.style.top=top+'px';
+    overlay.style.width=w+'px';overlay.style.height=h+'px';
+    ovRect={left:left,top:top,width:w,height:h};
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    ovCanvas.width=Math.round(w*dpr);ovCanvas.height=Math.round(h*dpr);
+    ovCtx.setTransform(dpr,0,0,dpr,0,0);
+    ovCtx.clearRect(0,0,w,h);
+  }
+  function fadeLoop(){
+    if(!ovFading||!ovRect)return;
+    ovCtx.globalCompositeOperation='destination-out';
+    ovCtx.fillStyle='rgba(0,0,0,0.05)';
+    ovCtx.fillRect(0,0,ovRect.width,ovRect.height);
+    ovCtx.globalCompositeOperation='source-over';
+    requestAnimationFrame(fadeLoop);
+  }
+  function showOverlay(){
+    fitOverlay();
+    overlay.classList.add('show');
+    stage.classList.add('mouse-active');
+    if(!ovFading){ovFading=true;requestAnimationFrame(fadeLoop);}
+  }
+  function hideOverlay(){
+    overlay.classList.remove('show');
+    stage.classList.remove('mouse-active');
+    ovFading=false;
+    setTimeout(function(){
+      if(mouseActive===0&&ovRect)ovCtx.clearRect(0,0,ovRect.width,ovRect.height);
+    },320);
+  }
+  function drawTrail(side,x0,y0,x1,y1){
+    if(!ovRect)return;
+    var c=ptrs[side].color;
+    ovCtx.strokeStyle=c;ovCtx.lineWidth=2.6;ovCtx.lineCap='round';ovCtx.lineJoin='round';
+    ovCtx.shadowColor=c;ovCtx.shadowBlur=9;
+    ovCtx.beginPath();
+    ovCtx.moveTo(x0-ovRect.left,y0-ovRect.top);
+    ovCtx.lineTo(x1-ovRect.left,y1-ovRect.top);
+    ovCtx.stroke();
+    var dx=x1-x0,dy=y1-y0,len=Math.hypot(dx,dy);
+    if(len>5){ /* setinha da direção do movimento */
+      var a=Math.atan2(dy,dx);
+      ovCtx.beginPath();
+      ovCtx.moveTo(x1-ovRect.left,y1-ovRect.top);
+      ovCtx.lineTo(x1-ovRect.left+Math.cos(a+2.65)*13,y1-ovRect.top+Math.sin(a+2.65)*13);
+      ovCtx.moveTo(x1-ovRect.left,y1-ovRect.top);
+      ovCtx.lineTo(x1-ovRect.left+Math.cos(a-2.65)*13,y1-ovRect.top+Math.sin(a-2.65)*13);
+      ovCtx.stroke();
+    }
+    ovCtx.shadowBlur=0;
+  }
+  function ripple(x,y,side,right){
+    var r=document.createElement('div');
+    r.className='clickripple rip'+side+(right?' right':'');
+    r.style.left=x+'px';r.style.top=y+'px';
+    document.body.appendChild(r);
+    setTimeout(function(){r.remove();},600);
+  }
+  function mouseClick(side,x,y,right){
+    ripple(x,y,side,right);
+    trackEvent((right?'Clique direito':'Clique esquerdo')+' — mouse '+side);
+    if(vibOn&&navigator.vibrate)navigator.vibrate(right?[14,40,14]:12);
+    if(right){showToast('Clique direito — mouse '+side);return;}
+    var el=document.elementFromPoint(x,y);
+    var hit=el&&el.closest?el.closest('#gearBtn,#arrowBtn,#micBtn,#speakerBtn,#liveBtn,#eyeBtn,#visor,#panel button'):null;
+    if(hit){hit.click();showToast('Clique esquerdo — mouse '+side);return;}
+    showToast('Clique esquerdo — mouse '+side);
+  }
+  function assignSide(x){
+    var pref=x<window.innerWidth/2?'E':'D',other=pref==='E'?'D':'E';
+    if(ptrs[pref].contact===null)return pref;
+    if(ptrs[other].contact===null)return other;
+    return null; /* os dois mouses ocupados: contato extra é ignorado, sem conflito */
+  }
+  function movePtr(tr,x,y){
+    var px=tr.x,py=tr.y;
+    tr.x=x;tr.y=y;
+    if(tr.pointerType==='mouse')placePtr(tr.side,x,y);
+    else placePtr(tr.side,x+12,y-56); /* ponteiro acima do dedo, pra enxergar */
+    showDot(tr.side,x,y,true);
+    drawTrail(tr.side,px,py,x,y);
+    trackMove(tr.side,x,y);
+  }
+  function armRight(tr){
+    clearTimeout(tr.rightT);
+    tr.armX=tr.x;tr.armY=tr.y;
+    if(tr.rightFired)return;
+    tr.rightT=setTimeout(function(){
+      if(tracks[tr.id]===tr&&tr.mode==='mouse'&&!tr.rightFired){
+        tr.rightFired=true;
+        mouseClick(tr.side,tr.x,tr.y,true);
+      }
+    },RIGHT_MS);
+  }
+  function enterMouse(tr){
+    if(tr.mode==='mouse')return;
+    tr.mode='mouse';
+    if(tr.btn)tr.btn.classList.remove('hit');
+    ptrs[tr.side].el.classList.add('active');
+    mouseActive++;
+    if(mouseActive===1)showOverlay();
+    movePtr(tr,tr.x,tr.y);
+    trackEvent('Mouse '+tr.side+' em movimento');
+    armRight(tr);
+    if(vibOn&&navigator.vibrate)navigator.vibrate(10);
+  }
+  function endTrack(tr){
+    clearTimeout(tr.holdT);clearTimeout(tr.rightT);
+    delete tracks[tr.id];
+    ptrs[tr.side].contact=null;
+    ptrs[tr.side].el.classList.remove('active');
+    showDot(tr.side,0,0,false);
+    if(tr.btn)tr.btn.classList.remove('hit');
+    if(tr.mode==='mouse'){
+      mouseActive=Math.max(0,mouseActive-1);
+      if(mouseActive===0)hideOverlay();
+    }
+  }
+  kbEl.addEventListener('contextmenu',function(e){e.preventDefault();});
+  kbEl.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='mouse'&&e.button===2){
+      if(!mouseOn)return;
+      e.preventDefault();
+      var s2=assignSide(e.clientX);
+      if(s2){placePtr(s2,e.clientX,e.clientY);mouseClick(s2,e.clientX,e.clientY,true);}
+      return;
+    }
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    var btn=e.target.closest?e.target.closest('.key'):null;
+    e.preventDefault();
+    if(!mouseOn){if(btn)press(btn.dataset.key,btn);return;}
+    var side=assignSide(e.clientX);
+    if(!side)return;
+    var tr={id:e.pointerId,side:side,key:btn?btn.dataset.key:null,btn:btn,
+      x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,
+      t0:performance.now(),mode:'pending',rightFired:false,
+      pointerType:e.pointerType,holdT:null,rightT:null,armX:e.clientX,armY:e.clientY};
+    tracks[e.pointerId]=tr;
+    ptrs[side].contact=e.pointerId;
+    try{kbEl.setPointerCapture(e.pointerId);}catch(err){}
+    if(mouseActive>0){enterMouse(tr);return;} /* tela do mouse aberta: só mouse */
+    if(btn)btn.classList.add('hit');
+    tr.holdT=setTimeout(function(){
+      if(tracks[tr.id]===tr&&tr.mode==='pending')enterMouse(tr);
+    },HOLD_MS);
+  });
+  kbEl.addEventListener('pointermove',function(e){
+    var tr=tracks[e.pointerId];
+    if(!tr)return;
+    if(tr.mode==='pending'){
+      tr.x=e.clientX;tr.y=e.clientY;
+      if(Math.hypot(e.clientX-tr.x0,e.clientY-tr.y0)>TAP_MOVE)enterMouse(tr);
+      return;
+    }
+    movePtr(tr,e.clientX,e.clientY);
+    if(Math.hypot(e.clientX-tr.armX,e.clientY-tr.armY)>9)armRight(tr);
+  });
+  kbEl.addEventListener('pointerup',function(e){
+    var tr=tracks[e.pointerId];
+    if(!tr)return;
+    var mode=tr.mode,key=tr.key,btn=tr.btn,side=tr.side,rightFired=tr.rightFired;
+    var dt=performance.now()-tr.t0;
+    var dist=Math.hypot(e.clientX-tr.x0,e.clientY-tr.y0);
+    endTrack(tr);
+    if(mode==='pending'){
+      if(key&&dt<300&&dist<=TAP_MOVE)press(key,btn); /* toque rápido = tecla */
+    }else if(!rightFired){
+      mouseClick(side,e.clientX,e.clientY,false); /* soltar = clique esquerdo */
+    }
+  });
+  kbEl.addEventListener('pointercancel',function(e){
+    var tr=tracks[e.pointerId];
+    if(tr)endTrack(tr);
+  });
+  document.addEventListener('pointermove',function(e){
+    if(!mouseOn||e.pointerType!=='mouse'||e.buttons!==0)return;
+    var side=e.clientX<window.innerWidth/2?'E':'D';
+    if(ptrs[side].contact!==null)return;
+    placePtr(side,e.clientX,e.clientY);
+  });
+  function setMouseEnabled(on){
+    mouseOn=on;
+    ['E','D'].forEach(function(s){
+      ptrs[s].el.style.display=on?'':'none';
+      if(!on)showDot(s,0,0,false);
+    });
+    if(!on){
+      Object.keys(tracks).forEach(function(id){endTrack(tracks[id]);});
+      mouseActive=0;hideOverlay();
+    }
+  }
+
+  /* ===== primeiro ⇄ segundo teclado ===== */
+  var mode=0,rotL=0,liftR=0;
+  var circleL=document.getElementById('circleL');
+  var circleR=document.getElementById('circleR');
+  var dots=document.querySelectorAll('.dots i');
+  function maxLift(){return Math.max(34,stage.clientWidth*0.055);}
+  function apply(){
+    stage.style.setProperty('--rotL',rotL+'deg');
+    stage.style.setProperty('--liftR',liftR+'px');
+    circleL.setAttribute('aria-valuenow',Math.round(rotL));
+    circleR.setAttribute('aria-valuenow',Math.round(liftR/maxLift()*100));
+  }
+  function setMode(m){
+    mode=m?1:0;
+    stage.setAttribute('data-mode',mode);
+    [circleL,circleR].forEach(function(c){
+      c.tabIndex=mode?0:-1;
+      if(mode){c.setAttribute('role','slider');c.removeAttribute('aria-hidden');}
+      else{c.removeAttribute('role');c.setAttribute('aria-hidden','true');}
+    });
+    dots.forEach(function(d,i){d.classList.toggle('on',i===mode);});
+    var sm=document.getElementById('setModeTxt');if(sm)sm.textContent=mode?'Teclado 2':'Teclado 1';
+    if(mode===0){rotL=0;liftR=0;}
+    else{rotL=-9;liftR=-Math.round(stage.clientWidth*0.028);}
+    apply();
+    trackEvent('Teclado '+(mode+1));
+    setTimeout(fitTrackFrame,680);
+  }
+  document.getElementById('arrowBtn').addEventListener('click',function(){setMode(mode?0:1);});
+
+  var drag=null;
+  function angleOf(e,el){
+    var r=el.getBoundingClientRect();
+    return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI;
+  }
+  circleL.addEventListener('pointerdown',function(e){
+    if(mode!==1)return;
+    e.preventDefault();
+    drag={kind:'rot',id:e.pointerId,a0:angleOf(e,circleL),rot0:rotL};
+    stage.classList.add('dragging');
+    try{circleL.setPointerCapture(e.pointerId);}catch(err){}
+  });
+  circleL.addEventListener('pointermove',function(e){
+    if(!drag||drag.kind!=='rot'||e.pointerId!==drag.id)return;
+    var d=angleOf(e,circleL)-drag.a0;
+    while(d>180)d-=360;while(d<-180)d+=360;
+    rotL=Math.max(-20,Math.min(20,drag.rot0+d));
+    apply();
+  });
+  circleL.addEventListener('keydown',function(e){
+    if(mode!==1)return;
+    if(e.key==='ArrowLeft'||e.key==='ArrowDown'){rotL=Math.max(-20,rotL-2);apply();e.preventDefault();}
+    if(e.key==='ArrowRight'||e.key==='ArrowUp'){rotL=Math.min(20,rotL+2);apply();e.preventDefault();}
+  });
+
+  circleR.addEventListener('pointerdown',function(e){
+    if(mode!==1)return;
+    e.preventDefault();
+    drag={kind:'lift',id:e.pointerId,y0:e.clientY,lift0:liftR};
+    stage.classList.add('dragging');
+    try{circleR.setPointerCapture(e.pointerId);}catch(err){}
+  });
+  circleR.addEventListener('pointermove',function(e){
+    if(!drag||drag.kind!=='lift'||e.pointerId!==drag.id)return;
+    var max=maxLift();
+    liftR=Math.max(-max,Math.min(max,drag.lift0+(e.clientY-drag.y0)));
+    apply();
+  });
+  circleR.addEventListener('keydown',function(e){
+    if(mode!==1)return;
+    var max=maxLift();
+    if(e.key==='ArrowUp'){liftR=Math.max(-max,liftR-8);apply();e.preventDefault();}
+    if(e.key==='ArrowDown'){liftR=Math.min(max,liftR+8);apply();e.preventDefault();}
+  });
+  function endDrag(e){
+    if(drag&&e.pointerId===drag.id){drag=null;stage.classList.remove('dragging');}
+  }
+  document.addEventListener('pointerup',endDrag);
+  document.addEventListener('pointercancel',endDrag);
+
+  var toast=document.getElementById('toast'),toastT=null;
+  function showToast(msg){
+    toast.textContent=msg;toast.classList.add('show');
+    clearTimeout(toastT);
+    toastT=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+  function copyText(t,msg){
+    function done(){showToast(msg);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(done,fallback);
+    }else fallback();
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');done();}
+      catch(err){showToast('Não consegui copiar aqui');}
+      ta.remove();
+    }
+  }
+  function fullCode(){
+    var clone=document.documentElement.cloneNode(true);
+    var st=clone.querySelector('#stage');
+    if(st){st.setAttribute('data-mode','0');st.classList.remove('dragging');st.removeAttribute('style');}
+    var tp=clone.querySelector('#typed');
+    if(tp)tp.innerHTML='';
+    ['#halfL','#mainR','#navSec','#numpadSec'].forEach(function(sel){
+      var el=clone.querySelector(sel);if(el)el.innerHTML='';
+    });
+    clone.querySelectorAll('.dots i').forEach(function(d,i){d.classList.toggle('on',i===0);});
+    var tt=clone.querySelector('#toast');
+    if(tt){tt.className='toast';tt.textContent='';}
+    var pn=clone.querySelector('#panel');
+    if(pn){pn.classList.remove('open');pn.setAttribute('hidden','');}
+    var gb=clone.querySelector('#gearBtn');
+    if(gb){gb.setAttribute('aria-expanded','false');gb.setAttribute('aria-label','Abrir configurações');}
+    var sn=clone.querySelector('#setNet');if(sn)sn.textContent='Procurando…';
+    var sm2=clone.querySelector('#setModeTxt');if(sm2)sm2.textContent='Teclado 1';
+    var sz=clone.querySelector('#setSize');if(sz)sz.setAttribute('value','100');
+    var gl=clone.querySelector('#setGlow');if(gl)gl.setAttribute('value','100');
+    var vb=clone.querySelector('#setVib');
+    if(vb){vb.className='setbtn on';vb.setAttribute('aria-pressed','true');vb.textContent='Ligada';}
+    var so=clone.querySelector('#setSom');
+    if(so){so.className='setbtn';so.setAttribute('aria-pressed','false');so.textContent='Desligado';}
+    var sm3=clone.querySelector('#setMouse');
+    if(sm3){sm3.className='setbtn on';sm3.setAttribute('aria-pressed','true');sm3.textContent='Ligado';}
+    var ov=clone.querySelector('#mouseOverlay');
+    if(ov){ov.classList.remove('show');ov.removeAttribute('style');}
+    ['#ptrE','#ptrD'].forEach(function(sel){
+      var p=clone.querySelector(sel);
+      if(p){p.classList.remove('active');p.removeAttribute('style');}
+    });
+    ['#dotE','#dotD'].forEach(function(sel){
+      var d=clone.querySelector(sel);
+      if(d){d.classList.remove('show');d.removeAttribute('style');}
+    });
+    clone.querySelectorAll('.clickripple').forEach(function(r){r.remove();});
+    if(st)st.classList.remove('mouse-active');
+    ['#micBtn','#speakerBtn','#liveBtn'].forEach(function(sel){
+      var b=clone.querySelector(sel);
+      if(b){b.className='micbtn';b.setAttribute('aria-pressed','false');}
+    });
+    var mb=clone.querySelector('#micBtn');
+    if(mb)mb.setAttribute('aria-label','Ativar microfone de reconhecimento de voz');
+    var sb=clone.querySelector('#speakerBtn');
+    if(sb)sb.setAttribute('aria-label','Alto-falante: ler o texto em voz alta');
+    var lb=clone.querySelector('#liveBtn');
+    if(lb)lb.setAttribute('aria-label','Ativar conversa ao vivo: ouvido e alto-falante juntos');
+    var lt=clone.querySelector('#liveTag');
+    if(lt)lt.classList.remove('show');
+    ['#setMic','#setLive'].forEach(function(sel){
+      var b2=clone.querySelector(sel);
+      if(b2){b2.className='setbtn';b2.setAttribute('aria-pressed','false');b2.textContent='Desligado';}
+    });
+    var ss2=clone.querySelector('#setSpeaker');
+    if(ss2){ss2.className='setbtn';ss2.textContent='Ler texto';}
+    var eb=clone.querySelector('#eyeBtn');
+    if(eb){eb.className='micbtn eyefixed trackon';eb.setAttribute('aria-pressed','true');
+      eb.setAttribute('aria-label','Desativar acompanhamento de tela em tempo real');}
+    var tf=clone.querySelector('#trackFrame');
+    if(tf){tf.className='trackframe show';tf.removeAttribute('style');}
+    var ts=clone.querySelector('#trackStatus');
+    if(ts){ts.className='trackstatus show';ts.innerHTML='';}
+    var st2=clone.querySelector('#setTrack');
+    if(st2){st2.className='setbtn on';st2.setAttribute('aria-pressed','true');st2.textContent='Ligado';}
+    ['#syncPass','#syncLink','#syncCode'].forEach(function(sel){
+      var inp=clone.querySelector(sel);
+      if(inp){inp.removeAttribute('value');inp.value='';}
+    });
+    var sy=clone.querySelector('#syncStatus');
+    if(sy)sy.textContent='Nenhum aparelho pareado ainda.';
+    var pl=clone.querySelector('#pairList');
+    if(pl)pl.innerHTML='';
+    var ab=clone.querySelector('#acceptBanner');
+    if(ab){ab.classList.remove('show');ab.setAttribute('hidden','');}
+    return '<!doctype html>\n'+clone.outerHTML;
+  }
+  function downloadFile(){
+    var blob=new Blob([fullCode()],{type:'text/html'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='teclado-holografico-korvil.html';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    showToast('Arquivo baixado ⚡');
+  }
+  var visor=document.getElementById('visor'),holdT=null,held=false;
+  visor.addEventListener('pointerdown',function(e){
+    if(e.target.closest&&e.target.closest('#eyeBtn'))return;
+    held=false;
+    holdT=setTimeout(function(){held=true;downloadFile();},700);
+  });
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){
+    visor.addEventListener(ev,function(){clearTimeout(holdT);});
+  });
+  visor.addEventListener('click',function(e){
+    if(held||(e.target.closest&&e.target.closest('#eyeBtn')))return;
+    if(text)copyText(text,'Texto copiado ⚡');
+  });
+  visor.addEventListener('dblclick',function(e){
+    if(e.target.closest&&e.target.closest('#eyeBtn'))return;
+    copyText(fullCode(),'Código copiado ⚡');
+  });
+
+  var netState='';
+  function netCheck(announce){
+    var conn=navigator.connection||null;
+    var type=conn&&conn.type?conn.type:'';
+    var state,label;
+    if(!navigator.onLine){state='searching';label='Procurando rede… sem conexão';}
+    else if(type==='wifi'){state='online';label='Wi-Fi reconhecido ⚡ conectado';}
+    else if(type==='cellular'){state='online';label='Rede móvel reconhecida ⚡ conectado';}
+    else if(type==='ethernet'){state='online';label='Rede com fio reconhecida ⚡ conectado';}
+    else{state='online';label='Rede reconhecida ⚡ conectado';}
+    var sn2=document.getElementById('setNet');if(sn2)sn2.textContent=label;
+    if(announce||(netState&&netState!==state+label))showToast(label);
+    netState=state+label;
+  }
+  window.addEventListener('online',function(){netCheck(false);});
+  window.addEventListener('offline',function(){netCheck(false);});
+  if(navigator.connection&&navigator.connection.addEventListener){
+    navigator.connection.addEventListener('change',function(){netCheck(false);});
+  }
+  setInterval(function(){netCheck(false);},5000);
+
+  /* ============================================================
+     SISTEMA VOZ — os três juntos, na base do que já existe:
+     K-ONVERSA (microfone pt-BR contínuo, interim, reinicia
+     sozinho no onend, beep 880 ao ouvir) + voz-konversa
+     (alto-falante SpeechSynthesis pt-BR), adaptado ao teclado.
+     · ouvido (microfone): reconhece a voz e digita no visor
+     · alto-falante: lê o texto em voz alta, clique para parar
+     · ao vivo (telefone): ouvido + alto-falante juntos — você
+       fala, ele digita e responde falando; comandos de voz:
+       "apagar tudo", "copiar texto", "teclado um/dois",
+       "apagar palavra", "enter", "ler texto", "desligar ao vivo"
+     Enquanto ele fala, o ouvido pausa pra não se ouvir (sem eco).
+     ============================================================ */
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  var recog=null,micOn=false,liveOn=false,speaking=false,speakSeq=0;
+  var micBtn=document.getElementById('micBtn');
+  var speakerBtn=document.getElementById('speakerBtn');
+  var liveBtn=document.getElementById('liveBtn');
+  var liveTag=document.getElementById('liveTag');
+  function syncVoiceUI(){
+    micBtn.classList.toggle('listening',micOn);
+    micBtn.setAttribute('aria-pressed',micOn?'true':'false');
+    micBtn.setAttribute('aria-label',micOn?'Desativar microfone de reconhecimento de voz':'Ativar microfone de reconhecimento de voz');
+    speakerBtn.classList.toggle('speaking',speaking);
+    speakerBtn.setAttribute('aria-pressed',speaking?'true':'false');
+    speakerBtn.setAttribute('aria-label',speaking?'Alto-falante: parar de falar':'Alto-falante: ler o texto em voz alta');
+    liveBtn.classList.toggle('live',liveOn);
+    liveBtn.setAttribute('aria-pressed',liveOn?'true':'false');
+    liveBtn.setAttribute('aria-label',liveOn?'Desativar conversa ao vivo':'Ativar conversa ao vivo: ouvido e alto-falante juntos');
+    liveTag.classList.toggle('show',liveOn);
+    var sm=document.getElementById('setMic');
+    if(sm){sm.classList.toggle('on',micOn);sm.setAttribute('aria-pressed',micOn?'true':'false');sm.textContent=micOn?'Ligado':'Desligado';}
+    var sl=document.getElementById('setLive');
+    if(sl){sl.classList.toggle('on',liveOn);sl.setAttribute('aria-pressed',liveOn?'true':'false');sl.textContent=liveOn?'Ligado':'Desligado';}
+    var ss=document.getElementById('setSpeaker');
+    if(ss){ss.classList.toggle('on',speaking);ss.textContent=speaking?'Parar voz':'Ler texto';}
+    trackEvent();
+  }
+  function speakText(t){
+    if(!window.speechSynthesis){showToast('Alto-falante de voz não disponível neste navegador');return;}
+    var seq=++speakSeq;
+    try{window.speechSynthesis.cancel();}catch(err){}
+    if(recog){try{recog.stop();}catch(err){}} /* ouvido pausa enquanto fala: sem eco */
+    var u=new SpeechSynthesisUtterance(t);
+    u.lang='pt-BR';
+    try{
+      var voices=window.speechSynthesis.getVoices()||[];
+      for(var i=0;i<voices.length;i++){
+        if(voices[i].lang&&voices[i].lang.toLowerCase().indexOf('pt')===0){u.voice=voices[i];break;}
+      }
+    }catch(err){}
+    speaking=true;syncVoiceUI();
+    u.onend=u.onerror=function(){
+      if(seq!==speakSeq)return;
+      speaking=false;syncVoiceUI();
+      if(micOn)setTimeout(startRecog,300);
+    };
+    window.speechSynthesis.speak(u);
+  }
+  function stopSpeaking(){
+    speakSeq++;
+    if(window.speechSynthesis){try{window.speechSynthesis.cancel();}catch(err){}}
+    speaking=false;syncVoiceUI();
+    if(micOn)setTimeout(startRecog,300);
+  }
+  function speakerAction(){
+    if(speaking){stopSpeaking();showToast('Alto-falante parado');return;}
+    if(text.trim())speakText(text.replace(/⏎/g,' '));
+    else speakText('Nada digitado ainda. Fala no microfone ou digita no teclado.');
+  }
+  function insertDictation(phrase){
+    var before=text.slice(0,pos);
+    var sep=(before&&!/\s$/.test(before))?' ':'';
+    var wasInsert=insertMode;insertMode=false;
+    insert(sep+phrase+' ');
+    insertMode=wasInsert;
+  }
+  function voiceCommand(phrase){
+    var c=phrase.toLowerCase().replace(/[.!?;]+$/,'').trim();
+    if(c==='apagar tudo'||c==='limpar tudo'||c==='limpar texto'){
+      text='';pos=0;micInterim='';render();speakText('Apagado');return true;
+    }
+    if(c==='copiar'||c==='copiar texto'){
+      if(text.trim()){copyText(text,'Texto copiado ⚡');speakText('Texto copiado');}
+      else speakText('Nada pra copiar ainda');
+      return true;
+    }
+    if(c==='teclado um'||c==='teclado 1'){setMode(0);speakText('Teclado um');return true;}
+    if(c==='teclado dois'||c==='teclado 2'){setMode(1);speakText('Teclado dois');return true;}
+    if(c==='apagar'||c==='apagar palavra'){
+      var before=text.slice(0,pos).replace(/\s+$/,'');
+      var cut=before.lastIndexOf(' ');
+      text=(cut===-1?'':before.slice(0,cut+1))+text.slice(pos);
+      pos=cut===-1?0:cut+1;render();speakText('Palavra apagada');return true;
+    }
+    if(c==='enter'||c==='nova linha'){insert(' ⏎ ');blip();return true;}
+    if(c==='espaço'||c==='espaco'){insert(' ');blip();return true;}
+    if(c==='ler texto'||c==='ler'||c==='ouvir texto'){speakerAction();return true;}
+    if(c==='desligar ao vivo'||c==='parar ao vivo'||c==='sair do ao vivo'){
+      setLive(false);speakText('Ao vivo desligado');return true;
+    }
+    return false;
+  }
+  function handleFinal(phrase){
+    phrase=(phrase||'').trim();
+    if(!phrase)return;
+    if(liveOn&&voiceCommand(phrase))return;
+    insertDictation(phrase);
+    if(liveOn)speakText(phrase); /* responde falando: você ouve e entende */
+  }
+  function startRecog(){
+    if(!micOn||speaking||!SR)return;
+    var r=new SR();r.lang='pt-BR';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+    recog=r;
+    r.onresult=function(e){
+      var fin='',inter='';
+      for(var i=e.resultIndex;i<e.results.length;i++){
+        if(e.results[i].isFinal)fin+=e.results[i][0].transcript;
+        else inter+=e.results[i][0].transcript;
+      }
+      micInterim=inter;render();
+      if(fin){micInterim='';render();handleFinal(fin);}
+    };
+    r.onerror=function(e){
+      if(e.error==='not-allowed'||e.error==='service-not-allowed'){
+        micOn=false;liveOn=false;micInterim='';render();syncVoiceUI();
+        showToast('Permissão de microfone negada');
+      }else if(e.error==='audio-capture'){
+        micOn=false;liveOn=false;syncVoiceUI();
+        showToast('Microfone não encontrado neste aparelho');
+      }
+    };
+    r.onend=function(){if(micOn&&!speaking)setTimeout(startRecog,350);};
+    try{r.start();}catch(err){}
+  }
+  function setMic(on){
+    if(on&&!SR){showToast('Reconhecimento de voz não disponível neste navegador (funciona no Chrome/Android)');return;}
+    micOn=on;
+    if(on){blip();startRecog();showToast(liveOn?'Ao vivo ligado — pode falar':'Microfone ligado — pode falar');}
+    else{
+      liveOn=false;micInterim='';render();
+      if(recog){try{recog.stop();}catch(err){}recog=null;}
+      showToast('Microfone desligado');
+    }
+    syncVoiceUI();
+  }
+  function setLive(on){
+    if(on&&!SR){showToast('Reconhecimento de voz não disponível neste navegador (funciona no Chrome/Android)');return;}
+    liveOn=on;
+    if(on){micOn=true;blip();startRecog();showToast('Ao vivo ligado — ouvido e alto-falante juntos, pode falar');}
+    else{
+      micOn=false;micInterim='';render();
+      if(recog){try{recog.stop();}catch(err){}recog=null;}
+      showToast('Ao vivo desligado');
+    }
+    syncVoiceUI();
+  }
+  micBtn.addEventListener('click',function(){setMic(!micOn);});
+  speakerBtn.addEventListener('click',speakerAction);
+  liveBtn.addEventListener('click',function(){setLive(!liveOn);});
+  syncVoiceUI();
+
+  /* ============================================================
+     ACOMPANHAMENTO DE TELA EM TEM REAL — já ativo automático
+     junto com o teclado, mouse, microfone, alto-falante e ao
+     vivo, tudo ao mesmo tempo. Sem imagem de câmera e sem
+     câmera por baixo do teclado: ele acompanha a tela e
+     identifica em tempo real o que acontece nela (tecla,
+     mouse E/D, cliques, voz, teclado 1/2), com moldura no
+     teclado, olhinho piscando na barrinha e estado ao vivo.
+     ============================================================ */
+  var trackOn=true,trackLast='',trackMoveT=0;
+  var eyeBtn=document.getElementById('eyeBtn');
+  var trackFrame=document.getElementById('trackFrame');
+  var trackStatusEl=document.getElementById('trackStatus');
+  function fitTrackFrame(){
+    if(!trackFrame)return;
+    var r=kbEl.getBoundingClientRect(),pad=16;
+    trackFrame.style.left=Math.max(2,r.left-pad)+'px';
+    trackFrame.style.top=Math.max(2,r.top-pad)+'px';
+    trackFrame.style.width=Math.min(window.innerWidth-4,r.width+pad*2)+'px';
+    trackFrame.style.height=(r.height+pad*2)+'px';
+  }
+  function trackSummary(){
+    var d=new Date();
+    function p2(n){return (n<10?'0':'')+n;}
+    var voz=liveOn?'Ao vivo':(micOn?'Ouvido ligado':(speaking?'Alto-falante falando':'Voz desligada'));
+    var mouse=mouseActive>0?'Mouse E/D em movimento':'Mouse E/D prontos';
+    return '<span class="recdot">●</span> <b>TELA AO VIVO</b> '+p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds())
+      +' · Teclado '+(mode+1)+' · '+mouse+' · '+voz
+      +(trackLast?' · <b>'+esc(trackLast)+'</b>':'');
+  }
+  function trackEvent(msg){
+    if(msg)trackLast=msg;
+    if(!trackStatusEl||!trackOn)return;
+    trackStatusEl.innerHTML=trackSummary();
+  }
+  function trackMove(side,x,y){
+    var now=performance.now();
+    if(now-trackMoveT<180)return;
+    trackMoveT=now;
+    trackEvent('Mouse '+side+' em '+Math.round(x)+'×'+Math.round(y));
+  }
+  function setTrack(on){
+    trackOn=on;
+    eyeBtn.classList.toggle('trackon',on);
+    eyeBtn.setAttribute('aria-pressed',on?'true':'false');
+    eyeBtn.setAttribute('aria-label',on?'Desativar acompanhamento de tela em tempo real':'Ativar acompanhamento de tela em tempo real');
+    trackFrame.classList.toggle('show',on);
+    trackStatusEl.classList.toggle('show',on);
+    var st=document.getElementById('setTrack');
+    if(st){st.classList.toggle('on',on);st.setAttribute('aria-pressed',on?'true':'false');st.textContent=on?'Ligado':'Desligado';}
+    if(on){fitTrackFrame();trackEvent('Acompanhando a tela em tempo real');}
+    showToast(on?'Acompanhamento de tela ligado':'Acompanhamento de tela desligado');
+  }
+  eyeBtn.addEventListener('click',function(e){e.stopPropagation();setTrack(!trackOn);});
+  window.addEventListener('resize',fitTrackFrame);
+  setInterval(function(){if(trackOn)trackEvent();},1000);
+  fitTrackFrame();
+  setTimeout(fitTrackFrame,450);
+  trackEvent('Acompanhando a tela em tempo real');
+
+  /* ============================================================
+     SINCRONIZAÇÃO / PAREAMENTO — o jeito mais fácil:
+     quem envia coloca qualquer senha uma vez e gera o link/
+     código; quem recebe só abre e aceita, sem senha de novo.
+     Neste arquivo (sem servidor) o pareamento fica ativo nesta
+     sessão; o salvo-para-sempre entre aparelhos é do sistema
+     KORVIL com servidor, usando este mesmo fluxo.
+     ============================================================ */
+  var pairings=[],pendingPairCode='';
+  var syncStatusEl=document.getElementById('syncStatus');
+  var pairListEl=document.getElementById('pairList');
+  function pairCodeFrom(pass){
+    var h=2166136261;
+    for(var i=0;i<pass.length;i++){h^=pass.charCodeAt(i);h=Math.imul(h,16777619);}
+    var chars='ABCDEFGHJKMNPQRSTUVWXYZ23456789',rand='';
+    var buf=new Uint8Array(6);
+    if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(buf);
+    else for(var j=0;j<6;j++)buf[j]=Math.floor(Math.random()*256);
+    for(var k=0;k<6;k++)rand+=chars[buf[k]%chars.length];
+    var tail=('0000'+((h>>>0)%1679616).toString(36).toUpperCase()).slice(-4);
+    return 'KORVIL-'+rand+'-'+tail;
+  }
+  function renderPairings(){
+    pairListEl.innerHTML='';
+    pairings.forEach(function(p,idx){
+      var li=document.createElement('li');
+      var span=document.createElement('span');
+      span.textContent='⚡ '+p.code+' · '+p.state;
+      var rm=document.createElement('button');
+      rm.type='button';rm.className='setbtn rm';rm.textContent='Remover';
+      rm.setAttribute('aria-label','Remover pareamento '+p.code);
+      rm.addEventListener('click',function(){
+        pairings.splice(idx,1);renderPairings();
+        showToast('Pareamento removido');
+        trackEvent('Pareamento removido');
+      });
+      li.appendChild(span);li.appendChild(rm);
+      pairListEl.appendChild(li);
+    });
+    var active=pairings.filter(function(p){return p.state==='Pareado';}).length;
+    syncStatusEl.textContent=pairings.length
+      ?(active?active+' aparelho(s) pareado(s) e sincronizando nesta sessão.':'Link gerado — aguardando a outra pessoa aceitar.')
+      :'Nenhum aparelho pareado ainda.';
+  }
+  function addPairing(code,state){
+    code=(code||'').trim().toUpperCase();
+    if(!code)return false;
+    for(var i=0;i<pairings.length;i++){
+      if(pairings[i].code===code){pairings[i].state=state;renderPairings();return true;}
+    }
+    pairings.push({code:code,state:state});
+    renderPairings();
+    return true;
+  }
+  function acceptPairing(code){
+    if(!addPairing(code,'Pareado')){showToast('Cole o código recebido primeiro');return;}
+    showToast('Pareado ⚡ sincronização ativa');
+    trackEvent('Aparelho pareado');
+    if(liveOn||micOn)speakText('Pareado. Sincronização ativa.');
+  }
+  document.getElementById('syncGen').addEventListener('click',function(){
+    var pass=document.getElementById('syncPass').value;
+    if(!pass){showToast('Coloque qualquer senha primeiro');return;}
+    var code=pairCodeFrom(pass);
+    document.getElementById('syncLink').value='#parear='+code;
+    addPairing(code,'Aguardando aceite');
+    showToast('Link gerado ⚡ manda pra pessoa, ela só aceita');
+    trackEvent('Link de pareamento gerado');
+  });
+  document.getElementById('syncCopy').addEventListener('click',function(){
+    var link=document.getElementById('syncLink').value;
+    if(!link){showToast('Gere o link primeiro');return;}
+    var code=link.replace('#parear=','');
+    copyText('Pareamento KORVIL ⚡ Abra o Teclado Holográfico KORVIL, cole este código em Configurações → Sincronização e toque em Aceitar (ou abra a página com '+link+' no final do endereço). Só aceitar, sem senha de novo. Código: '+code,
+      'Link de pareamento copiado ⚡');
+  });
+  document.getElementById('syncAccept').addEventListener('click',function(){
+    var raw=document.getElementById('syncCode').value;
+    var m=raw.match(/KORVIL-[A-Z0-9]+-[A-Z0-9]+/i);
+    acceptPairing(m?m[0]:raw);
+    document.getElementById('syncCode').value='';
+  });
+  var acceptBanner=document.getElementById('acceptBanner');
+  function showAcceptBanner(code){
+    pendingPairCode=code;
+    document.getElementById('acceptTxt').textContent=
+      'Pareamento '+code+' recebido. É só aceitar — não precisa colocar senha de novo.';
+    acceptBanner.hidden=false;
+    requestAnimationFrame(function(){acceptBanner.classList.add('show');});
+  }
+  function hideAcceptBanner(){
+    acceptBanner.classList.remove('show');
+    setTimeout(function(){acceptBanner.hidden=true;},260);
+    pendingPairCode='';
+    try{history.replaceState(null,'','#');}catch(err){}
+  }
+  document.getElementById('acceptYes').addEventListener('click',function(){
+    var code=pendingPairCode;
+    hideAcceptBanner();
+    acceptPairing(code);
+  });
+  document.getElementById('acceptNo').addEventListener('click',function(){
+    hideAcceptBanner();
+    showToast('Pareamento recusado');
+  });
+  (function(){
+    var m=(window.location.hash||'').match(/parear=([A-Za-z0-9-]+)/);
+    if(m)showAcceptBanner(m[1].toUpperCase());
+  })();
+  renderPairings();
+
+  /* ===== configurações no canto esquerdo de baixo ===== */
+  var gearBtn=document.getElementById('gearBtn'),panel=document.getElementById('panel'),panelT=null;
+  function setPanel(open){
+    clearTimeout(panelT);
+    gearBtn.setAttribute('aria-expanded',open?'true':'false');
+    gearBtn.setAttribute('aria-label',open?'Fechar configurações':'Abrir configurações');
+    if(open){
+      panel.hidden=false;
+      requestAnimationFrame(function(){panel.classList.add('open');});
+    }else{
+      panel.classList.remove('open');
+      panelT=setTimeout(function(){panel.hidden=true;},230);
+    }
+  }
+  gearBtn.addEventListener('click',function(){setPanel(panel.hidden||!panel.classList.contains('open'));});
+  document.getElementById('panelClose').addEventListener('click',function(){setPanel(false);});
+  document.addEventListener('pointerdown',function(e){
+    if(panel.hidden||!panel.classList.contains('open'))return;
+    if(panel.contains(e.target)||gearBtn.contains(e.target))return;
+    setPanel(false);
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&!panel.hidden)setPanel(false);
+  });
+  document.getElementById('setSize').addEventListener('input',function(){
+    stage.style.width='min(calc((100vw - 8px) * '+(this.value/100)+'),1400px)';
+    requestAnimationFrame(fitTrackFrame);
+  });
+  document.getElementById('setGlow').addEventListener('input',function(){
+    stage.style.filter='brightness('+(this.value/100)+')';
+  });
+  var setVib=document.getElementById('setVib'),setSom=document.getElementById('setSom');
+  setVib.addEventListener('click',function(){
+    vibOn=!vibOn;
+    setVib.classList.toggle('on',vibOn);
+    setVib.setAttribute('aria-pressed',vibOn?'true':'false');
+    setVib.textContent=vibOn?'Ligada':'Desligada';
+    if(vibOn&&navigator.vibrate)navigator.vibrate(8);
+  });
+  setSom.addEventListener('click',function(){
+    somOn=!somOn;
+    setSom.classList.toggle('on',somOn);
+    setSom.setAttribute('aria-pressed',somOn?'true':'false');
+    setSom.textContent=somOn?'Ligado':'Desligado';
+    if(somOn)blip();
+  });
+  var setMouse=document.getElementById('setMouse');
+  setMouse.addEventListener('click',function(){
+    setMouseEnabled(!mouseOn);
+    setMouse.classList.toggle('on',mouseOn);
+    setMouse.setAttribute('aria-pressed',mouseOn?'true':'false');
+    setMouse.textContent=mouseOn?'Ligado':'Desligado';
+    showToast(mouseOn?'Mouse E + D ligado':'Mouse desligado — só teclado');
+  });
+  document.getElementById('setMic').addEventListener('click',function(){setMic(!micOn);});
+  document.getElementById('setSpeaker').addEventListener('click',speakerAction);
+  document.getElementById('setLive').addEventListener('click',function(){setLive(!liveOn);});
+  document.getElementById('setTrack').addEventListener('click',function(){setTrack(!trackOn);});
+  document.getElementById('actCopy').addEventListener('click',function(){
+    if(text)copyText(text,'Texto copiado ⚡');else showToast('Nada digitado ainda');
+  });
+  document.getElementById('actDown').addEventListener('click',downloadFile);
+  document.getElementById('actCode').addEventListener('click',function(){
+    copyText(fullCode(),'Código copiado ⚡');
+  });
+
+  refreshMods();render();apply();netCheck(false);
+})();
+</script>
+</body>
+</html>
